@@ -15,7 +15,7 @@
   margin: 0;
   font-size: 2rem;
   font-weight: 600;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .header-actions {
@@ -36,7 +36,7 @@
 }
 
 .filter-controls button.active {
-  background-color: #1976d2;
+  background-color: var(--ll-primary);
   color: white;
 }
 
@@ -119,7 +119,7 @@
 }
 
 .notification-item.unread {
-  background-color: #e3f2fd;
+  background-color: var(--ll-primary-light);
   border-color: #90caf9;
 }
 
@@ -145,7 +145,7 @@
 .notification-message {
   margin: 0 0 0.25rem 0;
   font-size: 0.95rem;
-  color: #333;
+  color: var(--ll-navy);
   word-wrap: break-word;
 }
 
@@ -174,7 +174,7 @@
   transform: translateY(-50%);
   width: 10px;
   height: 10px;
-  background-color: #1976d2;
+  background-color: var(--ll-primary);
   border-radius: 50%;
 }
 

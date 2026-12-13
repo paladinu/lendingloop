@@ -13,7 +13,7 @@
   background: white;
   border: 1px solid #ddd;
   border-radius: 8px;
-  color: #333;
+  color: var(--ll-navy);
   font-size: 16px;
   font-weight: 500;
   cursor: pointer;
@@ -41,7 +41,7 @@
   margin: 0 0 20px 0;
   font-size: 32px;
   font-weight: 600;
-  color: #333;
+  color: var(--ll-navy);
   padding: 12px 20px;
   border-radius: 8px;
   display: inline-block;
@@ -50,7 +50,7 @@
 
 /* Visual distinction for own profile */
 .page-title.own-profile {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--ll-primary) 0%, var(--ll-navy) 100%);
   color: white;
   box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
@@ -88,7 +88,7 @@
   width: 80px;
   height: 80px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background: linear-gradient(135deg, var(--ll-primary) 0%, var(--ll-navy) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -108,7 +108,7 @@
 .user-name {
   margin: 0 0 8px 0;
   font-size: 28px;
-  color: #333;
+  color: var(--ll-navy);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -135,13 +135,13 @@
 .section-heading {
   font-size: 20px;
   font-weight: 600;
-  color: #333;
+  color: var(--ll-navy);
   margin: 0 0 16px 0;
 }
 
 /* Enhanced styling for own profile sections */
 .profile-container .own-profile ~ .profile-header {
-  border-left: 4px solid #667eea;
+  border-left: 4px solid var(--ll-primary);
 }
 
 /* Enhanced styling for public profile sections */
@@ -158,7 +158,7 @@
 
 /* Additional visual distinction for profile content */
 .profile-container:has(.own-profile) .profile-content {
-  border-top: 3px solid #667eea;
+  border-top: 3px solid var(--ll-primary);
 }
 
 .profile-container:has(.public-profile) .profile-content {

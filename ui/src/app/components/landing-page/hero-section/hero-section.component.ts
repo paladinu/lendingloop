@@ -23,7 +23,7 @@ import { RouterModule } from '@angular/router';
       justify-content: center;
       align-items: center;
       padding: 4rem 2rem;
-      background: linear-gradient(135deg, #e3f2fd 0%, #f5f5f5 100%);
+      background: linear-gradient(135deg, var(--ll-primary-light) 0%, var(--ll-bg) 100%);
       text-align: center;
     }
     .hero-content {
@@ -32,7 +32,7 @@ import { RouterModule } from '@angular/router';
     .hero-headline {
       font-size: 2.5rem;
       font-weight: 800;
-      color: #1a1a2e;
+      color: var(--ll-navy);
       margin-bottom: 1rem;
       line-height: 1.2;
     }
@@ -49,7 +49,7 @@ import { RouterModule } from '@angular/router';
       gap: 1rem;
     }
     .cta-primary {
-      background: #1976d2;
+      background: var(--ll-primary);
       color: #fff;
       padding: 0.75rem 2rem;
       border-radius: 4px;
@@ -58,7 +58,7 @@ import { RouterModule } from '@angular/router';
       font-weight: 600;
     }
     .cta-secondary {
-      color: #1976d2;
+      color: var(--ll-primary);
       text-decoration: none;
       font-size: 0.95rem;
     }

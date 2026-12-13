@@ -24,7 +24,7 @@
 
 .search-input:focus {
   outline: none;
-  border-color: #007bff;
+  border-color: var(--ll-primary);
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
@@ -102,9 +102,9 @@
 }
 
 .tag-chip.selected {
-  background-color: #007bff;
+  background-color: var(--ll-primary);
   color: white;
-  border: 2px solid #007bff;
+  border: 2px solid var(--ll-primary);
 }
 
 .tag-chip.available {
@@ -114,9 +114,9 @@
 }
 
 .tag-chip.available:hover:not(.disabled) {
-  background-color: #007bff;
+  background-color: var(--ll-primary);
   color: white;
-  border-color: #007bff;
+  border-color: var(--ll-primary);
   transform: translateY(-1px);
 }
 
@@ -186,7 +186,7 @@
 }
 
 .retry-btn {
-  background-color: #007bff;
+  background-color: var(--ll-primary);
   color: white;
   border: none;
   padding: 0.5rem 1rem;
@@ -197,7 +197,7 @@
 }
 
 .retry-btn:hover {
-  background-color: #0056b3;
+  background-color: var(--ll-primary-dark);
 }
 
 .no-results {

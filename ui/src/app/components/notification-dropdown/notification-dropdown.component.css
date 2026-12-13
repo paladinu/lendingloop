@@ -73,7 +73,7 @@
   margin: 0;
   font-size: 18px;
   font-weight: 500;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .dropdown-content {
@@ -157,7 +157,7 @@
 .notification-message {
   margin: 0 0 4px 0;
   font-size: 14px;
-  color: #333;
+  color: var(--ll-navy);
   line-height: 1.4;
   word-wrap: break-word;
 }
@@ -171,7 +171,7 @@
   flex-shrink: 0;
   width: 8px;
   height: 8px;
-  background-color: #1976d2;
+  background-color: var(--ll-primary);
   border-radius: 50%;
   margin-left: 8px;
   margin-top: 6px;

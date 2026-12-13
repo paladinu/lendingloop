@@ -29,7 +29,7 @@
 .page-header h1 {
   margin: 0 0 0.5rem 0;
   font-size: 2rem;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .member-count {
@@ -51,7 +51,7 @@
   width: 40px;
   height: 40px;
   border: 4px solid #f3f3f3;
-  border-top: 4px solid #6f42c1;
+  border-top: 4px solid var(--ll-primary);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1rem;
@@ -128,7 +128,7 @@
   width: 60px;
   height: 60px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #6f42c1 0%, #9b59b6 100%);
+  background: linear-gradient(135deg, var(--ll-primary) 0%, var(--ll-navy) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -149,7 +149,7 @@
 .member-name {
   margin: 0 0 0.25rem 0;
   font-size: 1.25rem;
-  color: #333;
+  color: var(--ll-navy);
   font-weight: 600;
 }
 

@@ -14,13 +14,13 @@
 }
 
 .breadcrumb-link {
-  color: #1976d2;
+  color: var(--ll-primary);
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .breadcrumb-link:hover {
-  color: #1565c0;
+  color: var(--ll-primary-dark);
   text-decoration: underline;
 }
 
@@ -37,7 +37,7 @@ h1 {
   font-size: 28px;
   font-weight: 600;
   margin: 0 0 8px 0;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .subtitle {
@@ -89,7 +89,7 @@ h1 {
   margin: 0;
   font-size: 18px;
   font-weight: 600;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .section-help {
@@ -131,9 +131,9 @@ h1 {
   align-items: center;
   gap: 8px;
   font-size: 14px;
-  color: #1976d2;
+  color: var(--ll-primary);
   padding: 8px 12px;
-  background-color: #e3f2fd;
+  background-color: var(--ll-primary-light);
   border-radius: 4px;
 }
 
@@ -163,7 +163,7 @@ h1 {
 
 /* Focus styles for accessibility */
 .file-input:focus {
-  outline: 2px solid #1976d2;
+  outline: 2px solid var(--ll-primary);
   outline-offset: 2px;
 }
 

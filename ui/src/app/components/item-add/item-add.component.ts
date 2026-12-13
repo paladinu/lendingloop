@@ -7,6 +7,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
+import { CameraCaptureDialogComponent } from '../camera-capture-dialog/camera-capture-dialog.component';
 import { ItemsService } from '../../services/items.service';
 import { LoopService } from '../../services/loop.service';
 import { SharedItem } from '../../models/shared-item.interface';
@@ -50,6 +52,7 @@ export class ItemAddComponent implements OnInit {
   selectedTags: string[] = [];
 
   constructor(
+    private dialog: MatDialog,
     private itemsService: ItemsService,
     private loopService: LoopService,
     private router: Router
@@ -76,6 +79,19 @@ export class ItemAddComponent implements OnInit {
     if (input.files && input.files.length > 0) {
       this.selectedImageFile = input.files[0];
     }
+  }
+
+  get cameraSupported(): boolean {
+    return CameraCaptureDialogComponent.isSupported();
+  }
+
+  openCamera(): void {
+    this.dialog.open(CameraCaptureDialogComponent, { width: '600px', maxWidth: '95vw' })
+      .afterClosed().subscribe((file: File | undefined) => {
+        if (file) {
+          this.selectedImageFile = file;
+        }
+      });
   }
 
   onVisibilitySelectionChange(selection: { selectedLoopIds: string[], visibleToAllLoops: boolean, visibleToFutureLoops: boolean }): void {

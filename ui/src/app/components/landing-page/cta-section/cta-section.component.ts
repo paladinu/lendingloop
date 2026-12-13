@@ -14,7 +14,7 @@ import { RouterModule } from '@angular/router';
   styles: [`
     .cta-section {
       padding: 4rem 2rem;
-      background: #1976d2;
+      background: var(--ll-navy);
       text-align: center;
     }
     .cta-message {
@@ -26,15 +26,15 @@ import { RouterModule } from '@angular/router';
     .cta-button {
       display: inline-block;
       padding: 0.875rem 2rem;
-      background: #fff;
-      color: #1976d2;
+      background: var(--ll-secondary);
+      color: #fff;
       font-size: 1rem;
       font-weight: 700;
       border-radius: 4px;
       text-decoration: none;
     }
     .cta-button:hover {
-      background: #e3f2fd;
+      background: var(--ll-secondary-dark);
     }
   `]
 })

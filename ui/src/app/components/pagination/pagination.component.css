@@ -27,12 +27,12 @@
   cursor: pointer;
   font-size: 0.875rem;
   transition: all 0.2s;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .pagination-btn:hover:not(:disabled) {
   background: #f8f9fa;
-  border-color: #6f42c1;
+  border-color: var(--ll-primary);
 }
 
 .pagination-btn:disabled {
@@ -45,14 +45,14 @@
 }
 
 .pagination-btn.active {
-  background: #6f42c1;
+  background: var(--ll-primary);
   color: white;
-  border-color: #6f42c1;
+  border-color: var(--ll-primary);
 }
 
 .pagination-btn.active:hover {
-  background: #5a32a3;
-  border-color: #5a32a3;
+  background: var(--ll-primary-dark);
+  border-color: var(--ll-primary-dark);
 }
 
 @media (max-width: 768px) {
