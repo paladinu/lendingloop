@@ -1,0 +1,110 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits instead of cancelling a running deploy.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: API tests
+        run: dotnet test Api.Tests --nologo --verbosity minimal
+      - name: Publish API
+        run: dotnet publish api/Api.csproj -c Release -o publish/api --nologo
+      - uses: actions/upload-artifact@v4
+        with:
+          name: api
+          path: publish/api
+          include-hidden-files: true
+          if-no-files-found: error
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: UI install
+        working-directory: ui
+        run: npm ci
+      - name: UI tests
+        working-directory: ui
+        run: npx jest --ci --silent
+      - name: UI build
+        working-directory: ui
+        run: npx ng build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ui
+          path: ui/dist/ui/browser
+          include-hidden-files: true
+          if-no-files-found: error
+
+  deploy-api:
+    needs: build
+    runs-on: windows-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: api
+          path: api
+      - name: Install Web Deploy
+        run: choco install webdeploy -y --no-progress
+      - name: Deploy API with Web Deploy
+        env:
+          MSDEPLOY_URL: ${{ secrets.API_MSDEPLOY_URL }}
+          SITE_NAME: ${{ secrets.API_SITE_NAME }}
+          DEPLOY_USER: ${{ secrets.API_DEPLOY_USER }}
+          DEPLOY_PASSWORD: ${{ secrets.API_DEPLOY_PASSWORD }}
+        run: |
+          $msdeploy = "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe"
+          & $msdeploy `
+            "-verb:sync" `
+            "-source:contentPath=$env:GITHUB_WORKSPACE\api" `
+            "-dest:contentPath=$env:SITE_NAME,computerName=${env:MSDEPLOY_URL}?site=${env:SITE_NAME},userName=$env:DEPLOY_USER,password=$env:DEPLOY_PASSWORD,authType=Basic" `
+            "-allowUntrusted" `
+            "-enableRule:AppOffline" `
+            "-enableRule:DoNotDeleteRule" `
+            "-skip:objectName=filePath,absolutePath=.*\\logs\\.*" `
+            "-skip:objectName=filePath,absolutePath=.*\\uploads\\.*" `
+            "-skip:objectName=filePath,absolutePath=.*appsettings\.Local\.json"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+  deploy-ui:
+    needs: build
+    runs-on: windows-latest
+    environment: production
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: ui
+          path: ui
+      - name: Install Web Deploy
+        run: choco install webdeploy -y --no-progress
+      - name: Deploy UI with Web Deploy
+        env:
+          MSDEPLOY_URL: ${{ secrets.UI_MSDEPLOY_URL }}
+          SITE_NAME: ${{ secrets.UI_SITE_NAME }}
+          DEPLOY_USER: ${{ secrets.UI_DEPLOY_USER }}
+          DEPLOY_PASSWORD: ${{ secrets.UI_DEPLOY_PASSWORD }}
+        run: |
+          $msdeploy = "C:\Program Files\IIS\Microsoft Web Deploy V3\msdeploy.exe"
+          & $msdeploy `
+            "-verb:sync" `
+            "-source:contentPath=$env:GITHUB_WORKSPACE\ui" `
+            "-dest:contentPath=$env:SITE_NAME,computerName=${env:MSDEPLOY_URL}?site=${env:SITE_NAME},userName=$env:DEPLOY_USER,password=$env:DEPLOY_PASSWORD,authType=Basic" `
+            "-allowUntrusted" `
+            "-enableRule:DoNotDeleteRule"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
