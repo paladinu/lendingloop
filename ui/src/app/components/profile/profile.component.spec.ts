@@ -1,3 +1,4 @@
+import { By } from '@angular/platform-browser';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ProfileComponent } from './profile.component';
 import { AuthService } from '../../services/auth.service';
@@ -166,7 +167,8 @@ describe('ProfileComponent', () => {
     //assert
     const badgeDisplay = fixture.nativeElement.querySelector('app-badge-display');
     expect(badgeDisplay).toBeTruthy();
-    expect(badgeDisplay.getAttribute('ng-reflect-show-all-badges')).toBe('true');
+    const badgeDisplayDebug = fixture.debugElement.query(By.css('app-badge-display'));
+    expect(badgeDisplayDebug.componentInstance.showAllBadges).toBe(true);
   });
 
   it('should set isOwnProfile to true when no userId parameter', () => {
