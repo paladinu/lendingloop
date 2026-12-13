@@ -220,6 +220,23 @@ Open your browser and navigate to https://local-www.lendingloop.org
 4. Open http://localhost:4200 in your browser
 5. Both the API and UI support hot-reload during development
 
+## Production Deployment
+
+The Deploy workflow runs on pushes to `main` or manually, using the `production`
+GitHub environment. Configure these Actions secrets in that environment or at
+the repository level:
+
+- `UI_MSDEPLOY_URL`: UI Web Deploy service URL without a `?site=` query
+- `UI_SITE_NAME`: UI IIS site name
+- `UI_DEPLOY_USER` and `UI_DEPLOY_PASSWORD`: UI Web Deploy credentials
+- `API_MSDEPLOY_URL`: `https://api.lendingloop.org:8172/msdeploy.axd`
+- `API_SITE_NAME`: `api.lendingloop.org`
+- `API_DEPLOY_USER` and `API_DEPLOY_PASSWORD`: API Web Deploy credentials
+
+The workflow appends `?site=<site name>` to each service URL. Supply the actual
+UI service URL, site name and credentials from the hosting provider; the API
+endpoint does not establish the UI deployment settings.
+
 ## API Endpoints
 
 - `GET /api/items` - Retrieve all shared items
