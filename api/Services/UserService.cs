@@ -26,6 +26,11 @@ public class UserService : IUserService
         return await _usersCollection.Find(u => u.Email == email).FirstOrDefaultAsync();
     }
 
+    public async Task<User?> GetUserByCognitoSubAsync(string cognitoSub)
+    {
+        return await _usersCollection.Find(u => u.CognitoSub == cognitoSub).FirstOrDefaultAsync();
+    }
+
     public async Task<User?> GetUserByIdAsync(string id)
     {
         return await _usersCollection.Find(u => u.Id == id).FirstOrDefaultAsync();
@@ -96,6 +101,16 @@ public class UserService : IUserService
                 // Database not accessible, skip index creation
                 return;
             }
+
+            // Unique index on Cognito subject (only for users that have one)
+            var subIndexModel = new CreateIndexModel<User>(
+                Builders<User>.IndexKeys.Ascending(u => u.CognitoSub),
+                new CreateIndexOptions<User>
+                {
+                    Unique = true,
+                    PartialFilterExpression = Builders<User>.Filter.Type(u => u.CognitoSub, MongoDB.Bson.BsonType.String)
+                });
+            await _usersCollection.Indexes.CreateOneAsync(subIndexModel);
 
             // Create unique index on email field
             var emailIndexKeys = Builders<User>.IndexKeys.Ascending(u => u.Email);

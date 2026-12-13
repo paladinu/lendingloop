@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { AuthLayoutComponent } from './components/auth-layout/auth-layout.component';
 import { LoginComponent } from './components/login/login.component';
+import { AuthCallbackComponent } from './components/auth-callback/auth-callback.component';
 import { RegisterComponent } from './components/register/register.component';
 import { EmailVerificationComponent } from './components/email-verification/email-verification.component';
 import { MyItemsComponent } from './components/my-items/my-items.component';
@@ -32,6 +33,7 @@ export const routes: Routes = [
         component: AuthLayoutComponent,
         children: [
             { path: 'login', component: LoginComponent },
+            { path: 'callback', component: AuthCallbackComponent },
             { path: 'register', component: RegisterComponent },
             { path: 'verify-email', component: EmailVerificationComponent },
             { path: '', redirectTo: 'login', pathMatch: 'full' }

@@ -37,7 +37,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
 function shouldAddToken(url: string): boolean {
     // Don't add token to login and register requests
-    const excludedEndpoints = ['/auth/login', '/auth/register', '/auth/verify-email', '/auth/resend-verification'];
+    const excludedEndpoints = ['/oauth2/token', '/auth/login', '/auth/register', '/auth/verify-email', '/auth/resend-verification'];
     return !excludedEndpoints.some(endpoint => url.includes(endpoint));
 }
 

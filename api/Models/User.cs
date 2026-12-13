@@ -12,6 +12,10 @@ public class User
     [BsonElement("email")]
     public string Email { get; set; } = string.Empty;
     
+    [BsonElement("cognitoSub")]
+    [BsonIgnoreIfNull]
+    public string? CognitoSub { get; set; }
+    
     [BsonElement("passwordHash")]
     public string PasswordHash { get; set; } = string.Empty;
     
