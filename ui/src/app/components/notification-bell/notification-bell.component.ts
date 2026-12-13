@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 import { MatBadgeModule } from '@angular/material/badge';
@@ -12,12 +12,11 @@ import { switchMap } from 'rxjs/operators';
   selector: 'app-notification-bell',
   standalone: true,
   imports: [
-    CommonModule,
     MatIconModule,
     MatButtonModule,
     MatBadgeModule,
     NotificationDropdownComponent
-  ],
+],
   templateUrl: './notification-bell.component.html',
   styleUrls: ['./notification-bell.component.css']
 })

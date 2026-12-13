@@ -3,39 +3,50 @@
 <div class="invitations-container">
   <h1>Pending Invitations</h1>
 
-  <div *ngIf="loading" class="loading">
-    <div class="spinner"></div>
-    <p>Loading invitations...</p>
-  </div>
-
-  <div *ngIf="error" class="error">
-    <p>{{ error }}</p>
-    <button (click)="loadInvitations()">Retry</button>
-  </div>
-
-  <div *ngIf="!loading && !error && invitations.length === 0" class="empty-state">
-    <p>You don't have any pending invitations.</p>
-  </div>
-
-  <div *ngIf="!loading && !error && invitations.length > 0" class="invitations-list">
-    <div *ngFor="let invitation of invitations" class="invitation-card">
-      <div class="invitation-content">
-        <h3>{{ invitation.loopName }}</h3>
-        <p class="inviter">
-          Invited by {{ invitation.invitedByUserName }}
-          <app-loop-score-display 
-            *ngIf="invitation.invitedByUserLoopScore !== undefined" 
-            [score]="invitation.invitedByUserLoopScore" 
-            size="small">
-          </app-loop-score-display>
-        </p>
-        <p class="date">{{ invitation.createdAt | date:'medium' }}</p>
-      </div>
-      <div class="invitation-actions">
-        <button class="btn-accept" (click)="acceptInvitation(invitation.id)">
-          Accept
-        </button>
-      </div>
+  @if (loading) {
+    <div class="loading">
+      <div class="spinner"></div>
+      <p>Loading invitations...</p>
     </div>
-  </div>
+  }
+
+  @if (error) {
+    <div class="error">
+      <p>{{ error }}</p>
+      <button (click)="loadInvitations()">Retry</button>
+    </div>
+  }
+
+  @if (!loading && !error && invitations.length === 0) {
+    <div class="empty-state">
+      <p>You don't have any pending invitations.</p>
+    </div>
+  }
+
+  @if (!loading && !error && invitations.length > 0) {
+    <div class="invitations-list">
+      @for (invitation of invitations; track invitation) {
+        <div class="invitation-card">
+          <div class="invitation-content">
+            <h3>{{ invitation.loopName }}</h3>
+            <p class="inviter">
+              Invited by {{ invitation.invitedByUserName }}
+              @if (invitation.invitedByUserLoopScore !== undefined) {
+                <app-loop-score-display
+                  [score]="invitation.invitedByUserLoopScore"
+                  size="small">
+                </app-loop-score-display>
+              }
+            </p>
+            <p class="date">{{ invitation.createdAt | date:'medium' }}</p>
+          </div>
+          <div class="invitation-actions">
+            <button class="btn-accept" (click)="acceptInvitation(invitation.id)">
+              Accept
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
 </div>

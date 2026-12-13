@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
@@ -19,7 +19,6 @@ import { TagSelectorComponent } from '../tag-selector/tag-selector.component';
   selector: 'app-item-add',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     MatCardModule,
     MatFormFieldModule,
@@ -29,7 +28,7 @@ import { TagSelectorComponent } from '../tag-selector/tag-selector.component';
     VisibilitySelectorComponent,
     ToolbarComponent,
     TagSelectorComponent
-  ],
+],
   templateUrl: './item-add.component.html',
   styleUrls: ['./item-add.component.css']
 })

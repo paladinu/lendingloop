@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { Loop } from '../../models/loop.interface';
@@ -13,7 +13,7 @@ export interface VisibilitySelection {
 @Component({
   selector: 'app-visibility-selector',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [FormsModule, RouterModule],
   templateUrl: './visibility-selector.component.html',
   styleUrls: ['./visibility-selector.component.css']
 })

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LoopService } from '../../services/loop.service';
@@ -9,7 +9,7 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
 @Component({
   selector: 'app-loop-invite',
   standalone: true,
-  imports: [CommonModule, FormsModule, ToolbarComponent],
+  imports: [FormsModule, ToolbarComponent],
   templateUrl: './loop-invite.component.html',
   styleUrls: ['./loop-invite.component.css']
 })

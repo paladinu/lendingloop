@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ActivatedRoute, Router } from '@angular/router';
 import { LoopService } from '../../services/loop.service';
 import { LoopMember } from '../../models/loop-member.interface';
@@ -10,7 +10,7 @@ import { LoopScoreDisplayComponent } from '../loop-score-display/loop-score-disp
 @Component({
   selector: 'app-loop-members',
   standalone: true,
-  imports: [CommonModule, ToolbarComponent, LoopScoreDisplayComponent],
+  imports: [ToolbarComponent, LoopScoreDisplayComponent],
   templateUrl: './loop-members.component.html',
   styleUrls: ['./loop-members.component.css']
 })

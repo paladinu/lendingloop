@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 export interface FeatureHighlight {
   icon: string;
@@ -10,19 +10,21 @@ export interface FeatureHighlight {
 @Component({
   selector: 'app-features-section',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `
     <section class="features-section">
       <h2 class="features-heading">Why LendingLoop?</h2>
       <div class="features-grid">
-        <div class="feature-card" *ngFor="let feature of features">
-          <span class="material-icons feature-icon">{{ feature.icon }}</span>
-          <h3 class="feature-title">{{ feature.title }}</h3>
-          <p class="feature-description">{{ feature.description }}</p>
-        </div>
+        @for (feature of features; track feature) {
+          <div class="feature-card">
+            <span class="material-icons feature-icon">{{ feature.icon }}</span>
+            <h3 class="feature-title">{{ feature.title }}</h3>
+            <p class="feature-description">{{ feature.description }}</p>
+          </div>
+        }
       </div>
     </section>
-  `,
+    `,
   styles: [`
     .features-section {
       padding: 4rem 2rem;

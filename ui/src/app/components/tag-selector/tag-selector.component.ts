@@ -1,5 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Subject, takeUntil } from 'rxjs';
 import { SystemTag } from '../../models/system-tag.interface';
@@ -8,7 +8,7 @@ import { TagsService } from '../../services/tags.service';
 @Component({
   selector: 'app-tag-selector',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [FormsModule],
   templateUrl: './tag-selector.component.html',
   styleUrl: './tag-selector.component.css'
 })

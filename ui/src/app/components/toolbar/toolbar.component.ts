@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router, RouterModule } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,7 +16,6 @@ import { LoopScoreDisplayComponent } from '../loop-score-display/loop-score-disp
   selector: 'app-toolbar',
   standalone: true,
   imports: [
-    CommonModule,
     RouterModule,
     MatToolbarModule,
     MatButtonModule,
@@ -25,7 +24,7 @@ import { LoopScoreDisplayComponent } from '../loop-score-display/loop-score-disp
     MatDividerModule,
     NotificationBellComponent,
     LoopScoreDisplayComponent
-  ],
+],
   templateUrl: './toolbar.component.html',
   styleUrls: ['./toolbar.component.css']
 })

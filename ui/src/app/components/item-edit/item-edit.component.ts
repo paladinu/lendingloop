@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -21,7 +21,6 @@ import { TagSelectorComponent } from '../tag-selector/tag-selector.component';
   selector: 'app-item-edit',
   standalone: true,
   imports: [
-    CommonModule,
     FormsModule,
     MatCardModule,
     MatFormFieldModule,
@@ -32,7 +31,7 @@ import { TagSelectorComponent } from '../tag-selector/tag-selector.component';
     VisibilitySelectorComponent,
     ToolbarComponent,
     TagSelectorComponent
-  ],
+],
   templateUrl: './item-edit.component.html',
   styleUrls: ['./item-edit.component.css']
 })

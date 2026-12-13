@@ -16,22 +16,28 @@
           placeholder="Enter loop name"
           [disabled]="loading"
           required
-        />
-      </div>
+          />
+        </div>
 
-      <div *ngIf="error" class="error-message">
-        {{ error }}
-      </div>
+        @if (error) {
+          <div class="error-message">
+            {{ error }}
+          </div>
+        }
 
-      <div class="form-actions">
-        <button type="button" class="btn-secondary" (click)="onCancel()" [disabled]="loading">
-          Cancel
-        </button>
-        <button type="submit" class="btn-primary" [disabled]="loading || !loopName.trim()">
-          <span *ngIf="!loading">Create Loop</span>
-          <span *ngIf="loading">Creating...</span>
-        </button>
-      </div>
-    </form>
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" (click)="onCancel()" [disabled]="loading">
+            Cancel
+          </button>
+          <button type="submit" class="btn-primary" [disabled]="loading || !loopName.trim()">
+            @if (!loading) {
+              <span>Create Loop</span>
+            }
+            @if (loading) {
+              <span>Creating...</span>
+            }
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>

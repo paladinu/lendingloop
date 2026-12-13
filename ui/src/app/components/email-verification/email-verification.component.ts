@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
   selector: 'app-email-verification',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './email-verification.component.html',
   styleUrl: './email-verification.component.css'
 })

@@ -1,85 +1,106 @@
 <mat-card class="item-card">
-  <img *ngIf="item.imageUrl" mat-card-image [src]="item.imageUrl" [alt]="item.name" class="item-image" />
-  
+  @if (item.imageUrl) {
+    <img mat-card-image [src]="item.imageUrl" [alt]="item.name" class="item-image" />
+  }
+
   <mat-card-header>
     <mat-card-title>{{ item.name }}</mat-card-title>
-    <mat-card-subtitle *ngIf="item.description">{{ item.description }}</mat-card-subtitle>
+    @if (item.description) {
+      <mat-card-subtitle>{{ item.description }}</mat-card-subtitle>
+    }
   </mat-card-header>
-  
+
   <mat-card-content>
     <div class="item-details">
-      <div class="owner-info" *ngIf="item.ownerName">
-        <span class="owner-label">Owner:</span>
-        <a [routerLink]="['/profile', item.userId]" class="owner-name-link">{{ item.ownerName }}</a>
-        <app-loop-score-display *ngIf="item.ownerScore !== undefined" [score]="item.ownerScore" size="small"></app-loop-score-display>
-      </div>
-      
+      @if (item.ownerName) {
+        <div class="owner-info">
+          <span class="owner-label">Owner:</span>
+          <a [routerLink]="['/profile', item.userId]" class="owner-name-link">{{ item.ownerName }}</a>
+          @if (item.ownerScore !== undefined) {
+            <app-loop-score-display [score]="item.ownerScore" size="small"></app-loop-score-display>
+          }
+        </div>
+      }
+
       <div class="status-row">
         <mat-chip [highlighted]="item.isAvailable" class="status-chip">
           {{ item.isAvailable ? 'Available' : 'Not Available' }}
         </mat-chip>
       </div>
 
-      <div class="tags-section" *ngIf="hasTags()">
-        <div class="tags-container">
-          <span 
-            *ngFor="let tag of getVisibleTags()" 
-            class="tag-chip"
-            (click)="onTagClick(tag)"
-            [attr.aria-label]="'Filter by ' + tag"
-            role="button"
-            tabindex="0"
-            (keydown.enter)="onTagClick(tag)"
-            (keydown.space)="onTagClick(tag)">
-            {{ tag }}
-          </span>
-          <span 
-            *ngIf="getHiddenTagCount() > 0" 
-            class="tag-chip more-tags"
-            [matTooltip]="item.tags!.slice(5).join(', ')"
-            aria-label="More tags">
-            +{{ getHiddenTagCount() }} more
-          </span>
+      @if (hasTags()) {
+        <div class="tags-section">
+          <div class="tags-container">
+            @for (tag of getVisibleTags(); track tag) {
+              <span
+                class="tag-chip"
+                (click)="onTagClick(tag)"
+                [attr.aria-label]="'Filter by ' + tag"
+                role="button"
+                tabindex="0"
+                (keydown.enter)="onTagClick(tag)"
+                (keydown.space)="onTagClick(tag)">
+                {{ tag }}
+              </span>
+            }
+            @if (getHiddenTagCount() > 0) {
+              <span
+                class="tag-chip more-tags"
+                [matTooltip]="item.tags!.slice(5).join(', ')"
+                aria-label="More tags">
+                +{{ getHiddenTagCount() }} more
+              </span>
+            }
+          </div>
         </div>
-      </div>
-      
+      }
+
       <div class="visibility-info">
         <mat-icon class="visibility-icon">visibility</mat-icon>
         <span class="visibility-text">{{ getVisibilityText() }}</span>
-        <mat-icon 
-          *ngIf="item.visibleToFutureLoops" 
-          class="future-loops-icon" 
-          matTooltip="Automatically added to future loops"
-          aria-label="Automatically added to future loops">
-          schedule
-        </mat-icon>
+        @if (item.visibleToFutureLoops) {
+          <mat-icon
+            class="future-loops-icon"
+            matTooltip="Automatically added to future loops"
+            aria-label="Automatically added to future loops">
+            schedule
+          </mat-icon>
+        }
       </div>
-      
-      <div class="loop-names" *ngIf="!item.visibleToAllLoops && getLoopNames().length > 0">
-        <span class="loop-name" *ngFor="let loopName of getLoopNames()">
-          {{ loopName }}
-        </span>
-      </div>
+
+      @if (!item.visibleToAllLoops && getLoopNames().length > 0) {
+        <div class="loop-names">
+          @for (loopName of getLoopNames(); track loopName) {
+            <span class="loop-name">
+              {{ loopName }}
+            </span>
+          }
+        </div>
+      }
     </div>
   </mat-card-content>
-  
+
   <mat-card-actions>
-    <div *ngIf="isOwner" class="owner-actions">
-      <button mat-button (click)="onEditItem()" class="edit-item-btn">
-        <mat-icon>edit</mat-icon>
-        Edit Item
-      </button>
-      <button mat-button (click)="onEditVisibility()" class="edit-visibility-btn">
-        <mat-icon>visibility</mat-icon>
-        Visibility
-      </button>
-    </div>
-    <div *ngIf="!isOwner" class="request-action">
-      <app-item-request-button
-        [itemId]="item.id!"
-        [ownerId]="item.userId"
-        (requestCreated)="onRequestCreated($event)"
-      ></app-item-request-button>
-    </div>
+    @if (isOwner) {
+      <div class="owner-actions">
+        <button mat-button (click)="onEditItem()" class="edit-item-btn">
+          <mat-icon>edit</mat-icon>
+          Edit Item
+        </button>
+        <button mat-button (click)="onEditVisibility()" class="edit-visibility-btn">
+          <mat-icon>visibility</mat-icon>
+          Visibility
+        </button>
+      </div>
+    }
+    @if (!isOwner) {
+      <div class="request-action">
+        <app-item-request-button
+          [itemId]="item.id!"
+          [ownerId]="item.userId"
+          (requestCreated)="onRequestCreated($event)"
+        ></app-item-request-button>
+      </div>
+    }
   </mat-card-actions>
 </mat-card>

@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, debounceTime, distinctUntilChanged, takeUntil } from 'rxjs';
@@ -19,13 +19,12 @@ import { ItemRequest } from '../../models/item-request.interface';
   selector: 'app-loop-detail',
   standalone: true,
   imports: [
-    CommonModule, 
-    FormsModule, 
-    ToolbarComponent, 
+    FormsModule,
+    ToolbarComponent,
     ItemFilterComponent,
     ItemCardComponent,
     PaginationComponent
-  ],
+],
   templateUrl: './loop-detail.component.html',
   styleUrls: ['./loop-detail.component.css']
 })

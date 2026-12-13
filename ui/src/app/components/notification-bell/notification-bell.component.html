@@ -1,13 +1,13 @@
 <div class="notification-bell-container">
-  <button 
-    mat-icon-button 
+  <button
+    mat-icon-button
     (click)="toggleDropdown()"
     class="notification-bell-button"
     [class.active]="isDropdownOpen"
     [attr.aria-label]="'Notifications' + (unreadCount > 0 ? ' (' + unreadCount + ' unread)' : '')"
     [attr.aria-expanded]="isDropdownOpen">
-    <mat-icon 
-      [matBadge]="unreadCount > 0 ? unreadCount : null" 
+    <mat-icon
+      [matBadge]="unreadCount > 0 ? unreadCount : null"
       [matBadgeHidden]="unreadCount === 0"
       matBadgeColor="warn"
       matBadgeSize="small"
@@ -16,7 +16,9 @@
     </mat-icon>
   </button>
 
-  <div class="dropdown-backdrop" *ngIf="isDropdownOpen" (click)="closeDropdown()"></div>
+  @if (isDropdownOpen) {
+    <div class="dropdown-backdrop" (click)="closeDropdown()"></div>
+  }
 
   <app-notification-dropdown
     [isOpen]="isDropdownOpen"

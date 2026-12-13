@@ -1,28 +1,28 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { RouterModule } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-landing-navbar',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [RouterModule],
   template: `
     <nav class="landing-navbar">
       <div class="navbar-brand">
         <span class="brand-name">LendingLoop</span>
       </div>
       <div class="navbar-links">
-        <ng-container *ngIf="!isAuthenticated">
+        @if (!isAuthenticated) {
           <a routerLink="/login" class="nav-link login-link">Log in</a>
           <a routerLink="/register" class="nav-link register-cta">Get Started</a>
-        </ng-container>
-        <ng-container *ngIf="isAuthenticated">
+        }
+        @if (isAuthenticated) {
           <a routerLink="/loops" class="nav-link go-to-app-link">Go to App</a>
-        </ng-container>
+        }
       </div>
     </nav>
-  `,
+    `,
   styles: [`
     .landing-navbar {
       display: flex;
