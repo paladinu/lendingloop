@@ -1,0 +1,10 @@
+.camera-video {
+  width: 100%;
+  max-height: 60vh;
+  background: #000;
+  border-radius: 8px;
+}
+
+.camera-error {
+  color: #b3261e;
+}
