@@ -4,9 +4,9 @@
   <div class="header">
     <h1>Notifications</h1>
     <div class="header-actions">
-      <button 
-        mat-raised-button 
-        color="primary" 
+      <button
+        mat-raised-button
+        color="primary"
         (click)="markAllAsRead()"
         [disabled]="unreadCount === 0 || isLoading">
         <mat-icon>done_all</mat-icon>
@@ -17,20 +17,20 @@
 
   <!-- Filter Controls -->
   <div class="filter-controls">
-    <button 
-      mat-button 
+    <button
+      mat-button
       [class.active]="filterStatus === 'all'"
       (click)="setFilter('all')">
       All ({{ notifications.length }})
     </button>
-    <button 
-      mat-button 
+    <button
+      mat-button
       [class.active]="filterStatus === 'unread'"
       (click)="setFilter('unread')">
       Unread ({{ unreadCount }})
     </button>
-    <button 
-      mat-button 
+    <button
+      mat-button
       [class.active]="filterStatus === 'read'"
       (click)="setFilter('read')">
       Read ({{ notifications.length - unreadCount }})
@@ -40,51 +40,68 @@
   <mat-divider></mat-divider>
 
   <!-- Error Message -->
-  <div *ngIf="error" class="error-message">
-    <mat-icon color="warn">error</mat-icon>
-    <p>{{ error }}</p>
-  </div>
+  @if (error) {
+    <div class="error-message">
+      <mat-icon color="warn">error</mat-icon>
+      <p>{{ error }}</p>
+    </div>
+  }
 
   <!-- Loading State -->
-  <div *ngIf="isLoading" class="loading-container">
-    <mat-spinner diameter="50"></mat-spinner>
-    <p>Loading notifications...</p>
-  </div>
+  @if (isLoading) {
+    <div class="loading-container">
+      <mat-spinner diameter="50"></mat-spinner>
+      <p>Loading notifications...</p>
+    </div>
+  }
 
   <!-- Empty State -->
-  <div *ngIf="!isLoading && !error && !hasNotifications" class="empty-state">
-    <mat-icon>notifications_none</mat-icon>
-    <h2>No notifications</h2>
-    <p *ngIf="filterStatus === 'all'">You don't have any notifications yet</p>
-    <p *ngIf="filterStatus === 'unread'">You don't have any unread notifications</p>
-    <p *ngIf="filterStatus === 'read'">You don't have any read notifications</p>
-  </div>
+  @if (!isLoading && !error && !hasNotifications) {
+    <div class="empty-state">
+      <mat-icon>notifications_none</mat-icon>
+      <h2>No notifications</h2>
+      @if (filterStatus === 'all') {
+        <p>You don't have any notifications yet</p>
+      }
+      @if (filterStatus === 'unread') {
+        <p>You don't have any unread notifications</p>
+      }
+      @if (filterStatus === 'read') {
+        <p>You don't have any read notifications</p>
+      }
+    </div>
+  }
 
   <!-- Notification List -->
-  <div *ngIf="!isLoading && !error && hasNotifications" class="notification-list">
-    <div 
-      *ngFor="let notification of filteredNotifications" 
-      class="notification-item"
-      [class.unread]="!notification.isRead"
-      (click)="onNotificationClick(notification)">
-      <div class="notification-icon">
-        <mat-icon [color]="getNotificationIconColor(notification.type)">
-          {{ getNotificationIcon(notification.type) }}
-        </mat-icon>
-      </div>
-      <div class="notification-content">
-        <p class="notification-message">{{ notification.message }}</p>
-        <span class="notification-time">{{ getTimeAgo(notification.createdAt) }}</span>
-      </div>
-      <div class="notification-actions">
-        <button 
-          mat-icon-button 
-          (click)="deleteNotification(notification.id); $event.stopPropagation()"
-          aria-label="Delete notification">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </div>
-      <div class="unread-indicator" *ngIf="!notification.isRead"></div>
+  @if (!isLoading && !error && hasNotifications) {
+    <div class="notification-list">
+      @for (notification of filteredNotifications; track notification) {
+        <div
+          class="notification-item"
+          [class.unread]="!notification.isRead"
+          (click)="onNotificationClick(notification)">
+          <div class="notification-icon">
+            <mat-icon [color]="getNotificationIconColor(notification.type)">
+              {{ getNotificationIcon(notification.type) }}
+            </mat-icon>
+          </div>
+          <div class="notification-content">
+            <p class="notification-message">{{ notification.message }}</p>
+            <span class="notification-time">{{ getTimeAgo(notification.createdAt) }}</span>
+          </div>
+          <div class="notification-actions">
+            <button
+              mat-icon-button
+              (click)="deleteNotification(notification.id); $event.stopPropagation()"
+              aria-label="Delete notification">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+          @if (!notification.isRead) {
+            <div class="unread-indicator"></div>
+          }
+        </div>
+      }
     </div>
-  </div>
+  }
 </div>

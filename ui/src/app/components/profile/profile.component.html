@@ -4,35 +4,48 @@
   <button class="back-button" (click)="goBack()">
     <span class="back-arrow">←</span> Back
   </button>
-  
+
   <h2 class="page-title" [ngClass]="{'own-profile': isOwnProfile, 'public-profile': !isOwnProfile}">{{ isOwnProfile ? 'My Profile' : 'User Profile' }}</h2>
-  
+
   <!-- Error message display -->
-  <div *ngIf="errorMessage" class="error-message">
-    {{ errorMessage }}
-  </div>
-  
-  <div *ngIf="!errorMessage" class="profile-header">
-    <div class="user-avatar">
-      <span class="avatar-icon">{{ getUserDisplayName().charAt(0).toUpperCase() }}</span>
+  @if (errorMessage) {
+    <div class="error-message">
+      {{ errorMessage }}
     </div>
-    <div class="user-details">
-      <h1 class="user-name">
-        {{ getUserDisplayName() }}
-        <app-loop-score-display *ngIf="profileData && profileData.loopScore !== undefined" [score]="profileData.loopScore" size="large"></app-loop-score-display>
-      </h1>
-      <p class="user-email" *ngIf="isOwnProfile && currentUser">{{ currentUser.email }}</p>
-      <p class="user-address" *ngIf="isOwnProfile && currentUser && currentUser.streetAddress">{{ currentUser.streetAddress }}</p>
-      
-      <div class="badges-section" *ngIf="profileData">
-        <h3 class="section-heading">{{ isOwnProfile ? 'My Badges' : 'Badges' }}</h3>
-        <app-badge-display [earnedBadges]="profileData.badges || []" [showAllBadges]="true" [userId]="getProfileUserId()"></app-badge-display>
+  }
+
+  @if (!errorMessage) {
+    <div class="profile-header">
+      <div class="user-avatar">
+        <span class="avatar-icon">{{ getUserDisplayName().charAt(0).toUpperCase() }}</span>
+      </div>
+      <div class="user-details">
+        <h1 class="user-name">
+          {{ getUserDisplayName() }}
+          @if (profileData && profileData.loopScore !== undefined) {
+            <app-loop-score-display [score]="profileData.loopScore" size="large"></app-loop-score-display>
+          }
+        </h1>
+        @if (isOwnProfile && currentUser) {
+          <p class="user-email">{{ currentUser.email }}</p>
+        }
+        @if (isOwnProfile && currentUser && currentUser.streetAddress) {
+          <p class="user-address">{{ currentUser.streetAddress }}</p>
+        }
+        @if (profileData) {
+          <div class="badges-section">
+            <h3 class="section-heading">{{ isOwnProfile ? 'My Badges' : 'Badges' }}</h3>
+            <app-badge-display [earnedBadges]="profileData.badges || []" [showAllBadges]="true" [userId]="getProfileUserId()"></app-badge-display>
+          </div>
+        }
       </div>
     </div>
-  </div>
+  }
 
-  <div *ngIf="!errorMessage" class="profile-content">
-    <h2 class="section-heading">{{ isOwnProfile ? 'My LoopScore History' : 'LoopScore History' }}</h2>
-    <app-score-history [scoreHistory]="getScoreHistory()" [userId]="getProfileUserId()"></app-score-history>
-  </div>
+  @if (!errorMessage) {
+    <div class="profile-content">
+      <h2 class="section-heading">{{ isOwnProfile ? 'My LoopScore History' : 'LoopScore History' }}</h2>
+      <app-score-history [scoreHistory]="getScoreHistory()" [userId]="getProfileUserId()"></app-score-history>
+    </div>
+  }
 </div>

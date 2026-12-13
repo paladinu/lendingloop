@@ -1,44 +1,54 @@
 <app-toolbar></app-toolbar>
 
 <div class="container">
-    <!-- Error message -->
-    <mat-card *ngIf="error" class="error-card">
-        <mat-card-content>
-            {{ error }}
-        </mat-card-content>
+  <!-- Error message -->
+  @if (error) {
+    <mat-card class="error-card">
+      <mat-card-content>
+        {{ error }}
+      </mat-card-content>
     </mat-card>
+  }
 
-    <!-- Items list -->
-    <section class="items-section">
-        <div class="section-header">
-            <h2>My Shared Items</h2>
-            <button mat-raised-button color="primary" routerLink="/items/add" class="add-item-button">
-                <mat-icon>add</mat-icon>
-                Add Item
-            </button>
-        </div>
+  <!-- Items list -->
+  <section class="items-section">
+    <div class="section-header">
+      <h2>My Shared Items</h2>
+      <button mat-raised-button color="primary" routerLink="/items/add" class="add-item-button">
+        <mat-icon>add</mat-icon>
+        Add Item
+      </button>
+    </div>
 
-        <mat-card *ngIf="loading && items.length === 0" class="message-card">
-            <mat-card-content>
-                Loading items...
-            </mat-card-content>
-        </mat-card>
+    @if (loading && items.length === 0) {
+      <mat-card class="message-card">
+        <mat-card-content>
+          Loading items...
+        </mat-card-content>
+      </mat-card>
+    }
 
-        <mat-card *ngIf="!loading && items.length === 0" class="message-card">
-            <mat-card-content>
-                <p>No items found.</p>
-                <button mat-raised-button color="primary" routerLink="/items/add">
-                    <mat-icon>add</mat-icon>
-                    Add Your First Item
-                </button>
-            </mat-card-content>
-        </mat-card>
+    @if (!loading && items.length === 0) {
+      <mat-card class="message-card">
+        <mat-card-content>
+          <p>No items found.</p>
+          <button mat-raised-button color="primary" routerLink="/items/add">
+            <mat-icon>add</mat-icon>
+            Add Your First Item
+          </button>
+        </mat-card-content>
+      </mat-card>
+    }
 
-        <div *ngIf="items.length > 0" class="items-grid">
-            <app-item-card *ngFor="let item of items" [item]="item" [isOwner]="isItemOwner(item)" [loops]="loops"
-                (editVisibility)="onEditVisibility($event)"
-                (editItem)="onEditItem($event)">
-            </app-item-card>
-        </div>
-    </section>
+    @if (items.length > 0) {
+      <div class="items-grid">
+        @for (item of items; track item) {
+          <app-item-card [item]="item" [isOwner]="isItemOwner(item)" [loops]="loops"
+            (editVisibility)="onEditVisibility($event)"
+            (editItem)="onEditItem($event)">
+          </app-item-card>
+        }
+      </div>
+    }
+  </section>
 </div>

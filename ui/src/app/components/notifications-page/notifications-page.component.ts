@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
@@ -13,13 +13,12 @@ import { Notification, NotificationType } from '../../models/notification.interf
   selector: 'app-notifications-page',
   standalone: true,
   imports: [
-    CommonModule,
     MatIconModule,
     MatButtonModule,
     MatProgressSpinnerModule,
     MatDividerModule,
     ToolbarComponent
-  ],
+],
   templateUrl: './notifications-page.component.html',
   styleUrls: ['./notifications-page.component.css']
 })

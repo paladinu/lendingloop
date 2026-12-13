@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
@@ -12,7 +12,7 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
 @Component({
   selector: 'app-item-visibility',
   standalone: true,
-  imports: [CommonModule, FormsModule, ToolbarComponent],
+  imports: [FormsModule, ToolbarComponent],
   templateUrl: './item-visibility.component.html',
   styleUrls: ['./item-visibility.component.css']
 })
