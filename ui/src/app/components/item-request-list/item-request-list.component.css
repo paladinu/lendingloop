@@ -380,7 +380,7 @@
 .btn-complete:hover {
     background-color: var(--ll-primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 4px 8px rgba(111, 66, 193, 0.3);
+    box-shadow: 0 4px 8px rgba(48, 138, 138, 0.3);
 }
 
 @media (max-width: 768px) {
