@@ -1,6 +1,8 @@
 <!-- Debug info for development (remove in production) -->
-<div *ngIf="isAuthenticated" class="debug-info">
+@if (isAuthenticated) {
+  <div class="debug-info">
     <small>Authenticated as: {{ getUserDisplayName() }} ({{ currentUser?.email }})</small>
-</div>
+  </div>
+}
 
 <router-outlet></router-outlet>

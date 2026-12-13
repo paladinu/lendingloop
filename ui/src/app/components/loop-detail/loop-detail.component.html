@@ -5,37 +5,47 @@
     <button class="btn-back" (click)="navigateBack()">← Back to Loops</button>
   </div>
 
-  <div *ngIf="loop" class="loop-header">
-    <div class="loop-info">
-      <h1>{{ loop.name }}</h1>
-      <p *ngIf="loop.description" class="loop-description">{{ loop.description }}</p>
-      <div class="loop-stats">
-        <span class="stat">
-          <span class="icon">👥</span>
-          {{ loop.memberCount || 0 }} Members
-        </span>
-        <span class="stat">
-          <span class="icon">📦</span>
-          {{ loop.itemCount || 0 }} Items
-        </span>
-        <span *ngIf="loop.isPublic" class="stat public-badge">
-          <span class="icon">🌐</span>
-          Public
-        </span>
-        <span *ngIf="loop.isArchived" class="stat archived-badge">
-          <span class="icon">📦</span>
-          Archived
-        </span>
+  @if (loop) {
+    <div class="loop-header">
+      <div class="loop-info">
+        <h1>{{ loop.name }}</h1>
+        @if (loop.description) {
+          <p class="loop-description">{{ loop.description }}</p>
+        }
+        <div class="loop-stats">
+          <span class="stat">
+            <span class="icon">👥</span>
+            {{ loop.memberCount || 0 }} Members
+          </span>
+          <span class="stat">
+            <span class="icon">📦</span>
+            {{ loop.itemCount || 0 }} Items
+          </span>
+          @if (loop.isPublic) {
+            <span class="stat public-badge">
+              <span class="icon">🌐</span>
+              Public
+            </span>
+          }
+          @if (loop.isArchived) {
+            <span class="stat archived-badge">
+              <span class="icon">📦</span>
+              Archived
+            </span>
+          }
+        </div>
+      </div>
+      <div class="loop-actions">
+        @if (isOwner) {
+          <button class="btn-settings" (click)="navigateToSettings()" title="Loop Settings">
+            ⚙️ Settings
+          </button>
+        }
+        <button class="btn-secondary" (click)="navigateToMembers()">View Members</button>
+        <button class="btn-primary" (click)="navigateToInvite()">Invite Members</button>
       </div>
     </div>
-    <div class="loop-actions">
-      <button *ngIf="isOwner" class="btn-settings" (click)="navigateToSettings()" title="Loop Settings">
-        ⚙️ Settings
-      </button>
-      <button class="btn-secondary" (click)="navigateToMembers()">View Members</button>
-      <button class="btn-primary" (click)="navigateToInvite()">Invite Members</button>
-    </div>
-  </div>
+  }
 
   <div class="search-filter-section">
     <div class="search-box">
@@ -45,58 +55,73 @@
         placeholder="Search items by name, description, or tags..."
         [(ngModel)]="searchQuery"
         (ngModelChange)="onSearchChange()"
-      />
+        />
+      </div>
+
+      @if (loopId) {
+        <app-item-filter
+          [loopId]="loopId"
+          (filterChange)="onFilterChange($event)"
+        ></app-item-filter>
+      }
+
+      @if (!searching) {
+        <div class="results-info">
+          <span class="results-count">{{ totalResults }} {{ totalResults === 1 ? 'item' : 'items' }}</span>
+        </div>
+      }
     </div>
-    
-    <app-item-filter
-      *ngIf="loopId"
-      [loopId]="loopId"
-      (filterChange)="onFilterChange($event)"
-    ></app-item-filter>
-    
-    <div class="results-info" *ngIf="!searching">
-      <span class="results-count">{{ totalResults }} {{ totalResults === 1 ? 'item' : 'items' }}</span>
-    </div>
-  </div>
 
-  <div *ngIf="searching" class="loading">
-    <div class="spinner"></div>
-    <p>Searching items...</p>
-  </div>
+    @if (searching) {
+      <div class="loading">
+        <div class="spinner"></div>
+        <p>Searching items...</p>
+      </div>
+    }
 
-  <div *ngIf="error" class="error-message">
-    <p>{{ error }}</p>
-    <button class="retry-btn" (click)="performSearch()">Retry Search</button>
-  </div>
+    @if (error) {
+      <div class="error-message">
+        <p>{{ error }}</p>
+        <button class="retry-btn" (click)="performSearch()">Retry Search</button>
+      </div>
+    }
 
-  <div *ngIf="!searching && !error && items.length === 0 && !searchQuery && currentFilter.tags.length === 0" class="empty-state">
-    <p>No items in this loop yet.</p>
-    <p>Items shared by loop members will appear here.</p>
-  </div>
+    @if (!searching && !error && items.length === 0 && !searchQuery && currentFilter.tags.length === 0) {
+      <div class="empty-state">
+        <p>No items in this loop yet.</p>
+        <p>Items shared by loop members will appear here.</p>
+      </div>
+    }
 
-  <div *ngIf="!searching && !error && items.length === 0 && (searchQuery || currentFilter.tags.length > 0)" class="empty-state">
-    <p>No items match your search or filters.</p>
-    <p>Try adjusting your search criteria.</p>
-  </div>
+    @if (!searching && !error && items.length === 0 && (searchQuery || currentFilter.tags.length > 0)) {
+      <div class="empty-state">
+        <p>No items match your search or filters.</p>
+        <p>Try adjusting your search criteria.</p>
+      </div>
+    }
 
-  <div *ngIf="!searching && !error && items.length > 0" class="items-grid">
-    <app-item-card
-      *ngFor="let item of items"
-      [item]="item"
-      [isOwner]="item.userId === currentUserId"
-      [loops]="loop ? [loop] : []"
-      (tagClick)="onTagClick($event)"
-      (requestCreated)="onRequestCreated($event)"
-      (editItem)="onEditItem($event)"
-      (editVisibility)="onEditVisibility($event)"
-    ></app-item-card>
-  </div>
+    @if (!searching && !error && items.length > 0) {
+      <div class="items-grid">
+        @for (item of items; track item) {
+          <app-item-card
+            [item]="item"
+            [isOwner]="item.userId === currentUserId"
+            [loops]="loop ? [loop] : []"
+            (tagClick)="onTagClick($event)"
+            (requestCreated)="onRequestCreated($event)"
+            (editItem)="onEditItem($event)"
+            (editVisibility)="onEditVisibility($event)"
+          ></app-item-card>
+        }
+      </div>
+    }
 
-  <app-pagination
-    *ngIf="!searching && !error && totalResults > currentFilter.pageSize"
-    [currentPage]="currentFilter.pageNumber"
-    [totalItems]="totalResults"
-    [pageSize]="currentFilter.pageSize"
-    (pageChange)="onPageChange($event)"
-  ></app-pagination>
-</div>
+    @if (!searching && !error && totalResults > currentFilter.pageSize) {
+      <app-pagination
+        [currentPage]="currentFilter.pageNumber"
+        [totalItems]="totalResults"
+        [pageSize]="currentFilter.pageSize"
+        (pageChange)="onPageChange($event)"
+      ></app-pagination>
+    }
+  </div>

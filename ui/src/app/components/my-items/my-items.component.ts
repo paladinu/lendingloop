@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { Router, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -17,14 +17,13 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
   selector: 'app-my-items',
   standalone: true,
   imports: [
-    CommonModule,
     RouterModule,
     MatCardModule,
     MatButtonModule,
     MatIconModule,
     ItemCardComponent,
     ToolbarComponent
-  ],
+],
   templateUrl: './my-items.component.html',
   styleUrl: './my-items.component.css'
 })

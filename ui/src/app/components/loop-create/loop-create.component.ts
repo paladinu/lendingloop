@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { LoopService } from '../../services/loop.service';
@@ -8,7 +8,7 @@ import { ToolbarComponent } from '../toolbar/toolbar.component';
 @Component({
   selector: 'app-loop-create',
   standalone: true,
-  imports: [CommonModule, FormsModule, ToolbarComponent],
+  imports: [FormsModule, ToolbarComponent],
   templateUrl: './loop-create.component.html',
   styleUrls: ['./loop-create.component.css']
 })

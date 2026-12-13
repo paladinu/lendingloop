@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 export interface HowItWorksStep {
   stepNumber: number;
@@ -10,19 +10,21 @@ export interface HowItWorksStep {
 @Component({
   selector: 'app-how-it-works-section',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   template: `
     <section class="how-it-works-section">
       <h2 class="how-it-works-heading">How It Works</h2>
       <div class="steps-container">
-        <div class="how-it-works-step" *ngFor="let step of steps">
-          <div class="step-number">{{ step.stepNumber }}</div>
-          <h3 class="step-title">{{ step.title }}</h3>
-          <p class="step-description">{{ step.description }}</p>
-        </div>
+        @for (step of steps; track step) {
+          <div class="how-it-works-step">
+            <div class="step-number">{{ step.stepNumber }}</div>
+            <h3 class="step-title">{{ step.title }}</h3>
+            <p class="step-description">{{ step.description }}</p>
+          </div>
+        }
       </div>
     </section>
-  `,
+    `,
   styles: [`
     .how-it-works-section {
       padding: 4rem 2rem;
