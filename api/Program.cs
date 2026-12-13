@@ -229,6 +229,11 @@ if (!string.IsNullOrEmpty(mongoConnectionString) && !string.IsNullOrEmpty(mongoD
     
     // Migration endpoints are automatically available through controller registration
 }
+else
+{
+    throw new InvalidOperationException(
+        "MongoDB is not configured. Set ConnectionStrings:MongoDB (env var ConnectionStrings__MongoDB) or MongoDB:ConnectionString, and MongoDB:DatabaseName.");
+}
 
 var app = builder.Build();
 
