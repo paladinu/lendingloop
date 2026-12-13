@@ -29,7 +29,7 @@
 }
 
 .active-filters-badge {
-  background-color: #007bff;
+  background-color: var(--ll-primary);
   color: white;
   padding: 0.25rem 0.75rem;
   border-radius: 12px;
@@ -72,7 +72,7 @@
 }
 
 .selected-count {
-  color: #007bff;
+  color: var(--ll-primary);
   font-weight: 500;
   font-size: 0.875rem;
 }
@@ -96,11 +96,11 @@
 }
 
 .dropdown-toggle:hover {
-  border-color: #007bff;
+  border-color: var(--ll-primary);
 }
 
 .dropdown-toggle.active {
-  border-color: #007bff;
+  border-color: var(--ll-primary);
   box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
 }
 
@@ -147,7 +147,7 @@
 }
 
 .retry-btn {
-  background-color: #007bff;
+  background-color: var(--ll-primary);
   color: white;
   border: none;
   padding: 0.5rem 1rem;
@@ -158,7 +158,7 @@
 }
 
 .retry-btn:hover {
-  background-color: #0056b3;
+  background-color: var(--ll-primary-dark);
 }
 
 .dropdown-options {
@@ -197,7 +197,7 @@
 .selected-item {
   display: inline-flex;
   align-items: center;
-  background-color: #007bff;
+  background-color: var(--ll-primary);
   color: white;
   padding: 0.5rem 0.75rem;
   border-radius: 20px;

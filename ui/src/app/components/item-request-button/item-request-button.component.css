@@ -14,17 +14,17 @@
 }
 
 .btn-primary {
-    background-color: #6f42c1;
+    background-color: var(--ll-primary);
     color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-    background-color: #5a32a3;
+    background-color: var(--ll-primary-dark);
 }
 
 .btn-warning {
     background-color: #ffc107;
-    color: #333;
+    color: var(--ll-navy);
 }
 
 .btn-warning:hover:not(:disabled) {

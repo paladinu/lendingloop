@@ -25,7 +25,7 @@
 h1 {
   margin: 0 0 2rem 0;
   font-size: 2rem;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .loading, .error, .empty-state {
@@ -35,7 +35,7 @@ h1 {
 
 .spinner {
   border: 4px solid #f3f3f3;
-  border-top: 4px solid #6f42c1;
+  border-top: 4px solid var(--ll-primary);
   border-radius: 50%;
   width: 40px;
   height: 40px;
@@ -68,7 +68,7 @@ h1 {
 .invitation-content h3 {
   margin: 0 0 0.5rem 0;
   font-size: 1.25rem;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .inviter {
@@ -84,7 +84,7 @@ h1 {
 
 .btn-accept {
   padding: 0.75rem 1.5rem;
-  background-color: #6f42c1;
+  background-color: var(--ll-primary);
   color: white;
   border: none;
   border-radius: 8px;
@@ -93,5 +93,5 @@ h1 {
 }
 
 .btn-accept:hover {
-  background-color: #5a32a3;
+  background-color: var(--ll-primary-dark);
 }

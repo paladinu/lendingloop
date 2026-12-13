@@ -19,7 +19,7 @@ h4 {
   margin: 0 0 12px 0;
   font-size: 14px;
   font-weight: 600;
-  color: #333;
+  color: var(--ll-navy);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
@@ -50,14 +50,14 @@ h4 {
 }
 
 .checkbox-item input[type="checkbox"]:focus {
-  outline: 2px solid #1976d2;
+  outline: 2px solid var(--ll-primary);
   outline-offset: 2px;
 }
 
 .checkbox-item label {
   cursor: pointer;
   font-size: 14px;
-  color: #333;
+  color: var(--ll-navy);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -110,23 +110,23 @@ h4 {
 }
 
 .action-link {
-  color: #1976d2;
+  color: var(--ll-primary);
   text-decoration: none;
   font-weight: 500;
   padding: 8px 16px;
   border-radius: 4px;
   background-color: white;
-  border: 1px solid #1976d2;
+  border: 1px solid var(--ll-primary);
   transition: all 0.2s;
 }
 
 .action-link:hover {
-  background-color: #1976d2;
+  background-color: var(--ll-primary);
   color: white;
 }
 
 .action-link:focus {
-  outline: 2px solid #1976d2;
+  outline: 2px solid var(--ll-primary);
   outline-offset: 2px;
 }
 

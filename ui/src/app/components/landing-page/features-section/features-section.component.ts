@@ -34,7 +34,7 @@ export interface FeatureHighlight {
     .features-heading {
       font-size: 2rem;
       font-weight: 700;
-      color: #1a1a2e;
+      color: var(--ll-navy);
       margin-bottom: 2.5rem;
     }
     .features-grid {
@@ -48,17 +48,17 @@ export interface FeatureHighlight {
       padding: 2rem 1.5rem;
       border: 1px solid #e0e0e0;
       border-radius: 8px;
-      background: #fafafa;
+      background: var(--ll-bg);
     }
     .feature-icon {
       font-size: 2.5rem;
-      color: #1976d2;
+      color: var(--ll-primary);
       margin-bottom: 1rem;
     }
     .feature-title {
       font-size: 1.2rem;
       font-weight: 600;
-      color: #1a1a2e;
+      color: var(--ll-navy);
       margin-bottom: 0.5rem;
     }
     .feature-description {

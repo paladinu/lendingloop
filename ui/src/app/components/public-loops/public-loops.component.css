@@ -6,7 +6,7 @@
 
 h2 {
   margin-bottom: 1.5rem;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .message {
@@ -81,7 +81,7 @@ h2 {
 
 .loop-header h3 {
   margin: 0;
-  color: #333;
+  color: var(--ll-navy);
   font-size: 1.25rem;
   flex: 1;
 }
@@ -162,12 +162,12 @@ button:disabled {
 }
 
 .btn-primary {
-  background-color: #007bff;
+  background-color: var(--ll-primary);
   color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #0056b3;
+  background-color: var(--ll-primary-dark);
 }
 
 .btn-secondary {
@@ -181,7 +181,7 @@ button:disabled {
 
 .btn-pending {
   background-color: #ffc107;
-  color: #212529;
+  color: var(--ll-navy);
   cursor: default;
 }
 

@@ -10,6 +10,7 @@ import { AuthService } from '../../../services/auth.service';
   template: `
     <nav class="landing-navbar">
       <div class="navbar-brand">
+        <img src="assets/logo-mark.png" alt="" class="brand-logo">
         <span class="brand-name">LendingLoop</span>
       </div>
       <div class="navbar-links">
@@ -29,13 +30,22 @@ import { AuthService } from '../../../services/auth.service';
       align-items: center;
       justify-content: space-between;
       padding: 1rem 2rem;
-      background: #fff;
-      box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+      background: var(--ll-bg);
+      box-shadow: 0 1px 0 rgba(36,60,78,0.12);
+    }
+    .navbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .brand-logo {
+      height: 36px;
+      width: auto;
     }
     .brand-name {
       font-size: 1.4rem;
       font-weight: 700;
-      color: #1976d2;
+      color: var(--ll-navy);
     }
     .navbar-links {
       display: flex;
@@ -44,11 +54,11 @@ import { AuthService } from '../../../services/auth.service';
     }
     .nav-link {
       text-decoration: none;
-      color: #333;
+      color: var(--ll-navy);
       font-weight: 500;
     }
     .register-cta {
-      background: #1976d2;
+      background: var(--ll-primary);
       color: #fff;
       padding: 0.4rem 1rem;
       border-radius: 4px;

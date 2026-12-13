@@ -1,0 +1,89 @@
+/* Global styles and Angular Material theme */
+@use '@angular/material' as mat;
+@use './theme-colors' as brand;
+
+/* Lending Loop brand colors, taken from the logo */
+$ll-teal: #308a8a;
+$ll-teal-dark: #246b6b;
+$ll-teal-light: #e3f1f1;
+$ll-coral: #e9664f;
+$ll-coral-dark: #c94f3a;
+$ll-navy: #243c4e;
+$ll-offwhite: #f9f4ea;
+
+html {
+  color-scheme: light;
+
+  @include mat.theme((
+    color: (
+      primary: brand.$primary-palette,
+      tertiary: brand.$tertiary-palette,
+      theme-type: light,
+    ),
+    typography: Roboto,
+    density: 0,
+  ));
+
+  /* Pin the key roles to the exact logo colors instead of the generated tones */
+  @include mat.theme-overrides((
+    primary: $ll-teal,
+    on-primary: #ffffff,
+    primary-container: $ll-teal-light,
+    on-primary-container: $ll-navy,
+    secondary: $ll-coral,
+    on-secondary: #ffffff,
+    secondary-container: #fde4df,
+    on-secondary-container: $ll-navy,
+    tertiary: $ll-coral,
+    on-tertiary: #ffffff,
+    background: $ll-offwhite,
+    on-background: $ll-navy,
+    surface: $ll-offwhite,
+    on-surface: $ll-navy,
+    surface-container-lowest: #ffffff,
+    surface-container-low: #fdfaf4,
+    surface-container: #f6f0e4,
+    surface-container-high: #f1eadc,
+    surface-container-highest: #ebe3d4,
+  ));
+
+  /* Toolbar matches the logo: off-white bar, navy text */
+  @include mat.toolbar-overrides((
+    container-background-color: $ll-offwhite,
+    container-text-color: $ll-navy,
+  ));
+
+  /* Brand variables for component styles */
+  --ll-primary: #{$ll-teal};
+  --ll-primary-dark: #{$ll-teal-dark};
+  --ll-primary-light: #{$ll-teal-light};
+  --ll-secondary: #{$ll-coral};
+  --ll-secondary-dark: #{$ll-coral-dark};
+  --ll-navy: #{$ll-navy};
+  --ll-bg: #{$ll-offwhite};
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: var(--mat-sys-background);
+  color: var(--mat-sys-on-background);
+}
+
+/* Material 3 ignores color="warn" on icons; keep the old error tint */
+.mat-icon.mat-warn {
+  color: var(--mat-sys-error);
+}
+
+/* Ensure datepicker overlay appears above dialogs */
+.cdk-overlay-container {
+  z-index: 10000 !important;
+}
+
+.mat-datepicker-popup {
+  z-index: 10001 !important;
+}

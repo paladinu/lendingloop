@@ -28,13 +28,13 @@ export interface HowItWorksStep {
   styles: [`
     .how-it-works-section {
       padding: 4rem 2rem;
-      background: #f5f7fa;
+      background: var(--ll-bg);
       text-align: center;
     }
     .how-it-works-heading {
       font-size: 2rem;
       font-weight: 700;
-      color: #1a1a2e;
+      color: var(--ll-navy);
       margin-bottom: 2.5rem;
     }
     .steps-container {
@@ -54,7 +54,7 @@ export interface HowItWorksStep {
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background: #1976d2;
+      background: var(--ll-primary);
       color: #fff;
       font-size: 1.25rem;
       font-weight: 700;
@@ -66,7 +66,7 @@ export interface HowItWorksStep {
     .step-title {
       font-size: 1.2rem;
       font-weight: 600;
-      color: #1a1a2e;
+      color: var(--ll-navy);
       margin-bottom: 0.5rem;
     }
     .step-description {

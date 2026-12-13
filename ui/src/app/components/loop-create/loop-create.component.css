@@ -14,7 +14,7 @@
 .form-card h1 {
   margin: 0 0 0.5rem 0;
   font-size: 2rem;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .subtitle {
@@ -31,7 +31,7 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 600;
-  color: #333;
+  color: var(--ll-navy);
 }
 
 .form-group input {
@@ -45,7 +45,7 @@
 
 .form-group input:focus {
   outline: none;
-  border-color: #6f42c1;
+  border-color: var(--ll-primary);
 }
 
 .form-group input:disabled {
@@ -80,12 +80,12 @@
 }
 
 .btn-primary {
-  background-color: #6f42c1;
+  background-color: var(--ll-primary);
   color: white;
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #5a32a3;
+  background-color: var(--ll-primary-dark);
 }
 
 .btn-primary:disabled {
@@ -95,7 +95,7 @@
 
 .btn-secondary {
   background-color: #f8f9fa;
-  color: #333;
+  color: var(--ll-navy);
   border: 1px solid #ddd;
 }
 
