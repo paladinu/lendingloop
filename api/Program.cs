@@ -32,6 +32,59 @@ builder.Services.AddCors(options =>
     });
 });
 
+// Configure authentication: Cognito when configured, otherwise the legacy self-issued JWT
+var cognitoUserPoolId = builder.Configuration["Cognito:UserPoolId"];
+var cognitoClientId = builder.Configuration["Cognito:ClientId"];
+var cognitoRegion = builder.Configuration["Cognito:Region"] ?? "us-east-1";
+var useCognito = !string.IsNullOrEmpty(cognitoUserPoolId) && !string.IsNullOrEmpty(cognitoClientId);
+
+if (useCognito)
+{
+    var cognitoAuthority = $"https://cognito-idp.{cognitoRegion}.amazonaws.com/{cognitoUserPoolId}";
+
+    builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer(options =>
+        {
+            options.Authority = cognitoAuthority;
+            options.MapInboundClaims = false;
+            options.TokenValidationParameters = new TokenValidationParameters
+            {
+                ValidateIssuer = true,
+                ValidIssuer = cognitoAuthority,
+                ValidateAudience = true,
+                ValidAudience = cognitoClientId,
+                ValidateLifetime = true,
+                ValidateIssuerSigningKey = true,
+                RequireExpirationTime = true,
+                ClockSkew = TimeSpan.FromMinutes(1)
+            };
+            options.Events = new JwtBearerEvents
+            {
+                OnTokenValidated = async context =>
+                {
+                    var resolver = context.HttpContext.RequestServices.GetRequiredService<ICognitoUserResolver>();
+                    var user = await resolver.ResolveAsync(context.Principal!);
+                    if (user?.Id == null)
+                    {
+                        context.Fail("Unable to resolve user for token");
+                        return;
+                    }
+
+                    // Expose the local user in the claims the controllers already read.
+                    var identity = (System.Security.Claims.ClaimsIdentity)context.Principal!.Identity!;
+                    identity.AddClaim(new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.NameIdentifier, user.Id));
+                    identity.AddClaim(new System.Security.Claims.Claim(System.Security.Claims.ClaimTypes.Email, user.Email));
+                    identity.AddClaim(new System.Security.Claims.Claim("userId", user.Id));
+                }
+            };
+        });
+
+    builder.Services.AddAuthorization(options =>
+    {
+        options.AddPolicy("RequireAuthenticatedUser", policy => policy.RequireAuthenticatedUser());
+    });
+    builder.Services.AddScoped<ICognitoUserResolver, CognitoUserResolver>();
+}
 // Configure JWT Authentication
 var jwtSecretKey = builder.Configuration["Jwt:SecretKey"];
 var jwtIssuer = builder.Configuration["Jwt:Issuer"];
@@ -41,7 +94,7 @@ var saveToken = builder.Configuration.GetValue<bool>("Jwt:SaveToken");
 var requireExpirationTime = builder.Configuration.GetValue<bool>("Jwt:RequireExpirationTime");
 var validateLifetime = builder.Configuration.GetValue<bool>("Jwt:ValidateLifetime");
 
-if (!string.IsNullOrEmpty(jwtSecretKey) && !string.IsNullOrEmpty(jwtIssuer) && !string.IsNullOrEmpty(jwtAudience))
+if (!useCognito && !string.IsNullOrEmpty(jwtSecretKey) && !string.IsNullOrEmpty(jwtIssuer) && !string.IsNullOrEmpty(jwtAudience))
 {
     builder.Services.AddAuthentication(options =>
     {
