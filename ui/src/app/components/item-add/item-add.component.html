@@ -68,6 +68,11 @@
                 class="file-input"
                 aria-label="Upload item image"
                 />
+                @if (cameraSupported) {
+                  <button mat-stroked-button type="button" class="camera-button" (click)="openCamera()" [disabled]="loading">
+                    <mat-icon>photo_camera</mat-icon> Take Photo
+                  </button>
+                }
                 @if (selectedImageFile) {
                   <span class="file-name">
                     <mat-icon class="file-icon">image</mat-icon>

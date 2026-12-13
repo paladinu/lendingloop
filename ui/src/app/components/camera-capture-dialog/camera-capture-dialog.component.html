@@ -1,0 +1,14 @@
+<h2 mat-dialog-title>Take a Photo</h2>
+<mat-dialog-content>
+  @if (error) {
+    <p class="camera-error" role="alert">{{ error }}</p>
+  }
+  <video #video class="camera-video" autoplay playsinline muted [hidden]="!!error"></video>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">Cancel</button>
+  <button mat-raised-button color="primary" type="button" (click)="capture()" [disabled]="!ready">
+    <mat-icon>photo_camera</mat-icon>
+    Capture
+  </button>
+</mat-dialog-actions>
