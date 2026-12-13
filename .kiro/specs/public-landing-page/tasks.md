@@ -4,6 +4,70 @@
 
 Implement a publicly accessible marketing landing page at the root route (`/`). This involves creating a new `authenticatedRedirectGuard`, five new Angular standalone components, and updating the root route in `app.routes.ts` to replace the existing redirect.
 
+## Task Dependency Graph
+
+```mermaid
+graph TD
+    T1[1. authenticatedRedirectGuard] --> T1_1[1.1 Guard unit tests]
+    T3[3. LandingNavbarComponent] --> T3_1[3.1 Navbar unit tests]
+    T3 --> T3_2[3.2 Navbar property test - Property 4]
+    T4[4. HeroSectionComponent] --> T4_1[4.1 Hero unit tests]
+    T5[5. FeaturesSectionComponent] --> T5_1[5.1 Features unit tests]
+    T5 --> T5_2[5.2 Features property test - Property 1]
+    T6[6. HowItWorksSectionComponent] --> T6_1[6.1 How-it-works unit tests]
+    T6 --> T6_2[6.2 Steps property test - Property 2]
+    T6 --> T6_3[6.3 Step fields property test - Property 3]
+    T7[7. CtaSectionComponent] --> T7_1[7.1 CTA unit tests]
+
+    T3 --> T8[8. LandingPageComponent composition]
+    T4 --> T8
+    T5 --> T8
+    T6 --> T8
+    T7 --> T8
+    T8 --> T8_1[8.1 Landing page unit tests]
+
+    T1 --> T2[2. Update root route in app.routes.ts]
+    T8 --> T2
+
+    T1_1 --> T9[9. Checkpoint - all tests pass]
+    T2 --> T9
+    T3_1 --> T9
+    T4_1 --> T9
+    T5_1 --> T9
+    T6_1 --> T9
+    T7_1 --> T9
+    T8_1 --> T9
+
+    T3_2 --> T10[10. Consolidated property test file]
+    T5_2 --> T10
+    T6_2 --> T10
+    T6_3 --> T10
+    T9 --> T10
+
+    T10 --> T11[11. Final checkpoint - all tests pass]
+```
+
+### Dependency Summary
+
+| Task | Depends On | Notes |
+|------|-----------|-------|
+| 1 | — | Guard can be built independently |
+| 1.1 | 1 | Tests the guard |
+| 2 | 1, 8 | Route needs both the guard and `LandingPageComponent` to exist |
+| 3, 4, 5, 6, 7 | — | Section components are independent of each other and can run in parallel |
+| 3.1, 3.2 | 3 | |
+| 4.1 | 4 | |
+| 5.1, 5.2 | 5 | |
+| 6.1, 6.2, 6.3 | 6 | |
+| 7.1 | 7 | |
+| 8 | 3, 4, 5, 6, 7 | Composes all five section components |
+| 8.1 | 8 | |
+| 9 | 1.1, 2, 3.1, 4.1, 5.1, 6.1, 7.1, 8.1 | Checkpoint gate over all implementation and unit tests |
+| 10 | 3.2, 5.2, 6.2, 6.3, 9 | Consolidates Properties 1–4 into one file |
+| 11 | 10 | Final checkpoint gate |
+
+**Critical path:** 3/4/5/6/7 → 8 → 2 → 9 → 10 → 11
+
 ## Tasks
 
 - [x] 1. Create the `authenticatedRedirectGuard`
