@@ -5,8 +5,8 @@ This guide explains how to configure your system's HOSTS file to enable custom l
 ## Overview
 
 LendingLoop uses custom local domain names instead of `localhost` to provide a production-like development environment:
-- **Frontend (UI)**: https://local-www.lendingloop.com
-- **Backend (API)**: https://local-api.lendingloop.com
+- **Frontend (UI)**: https://local-www.lendingloop.org
+- **Backend (API)**: https://local-api.lendingloop.org
 
 These domains must be mapped to `127.0.0.1` (localhost) in your system's HOSTS file.
 
@@ -66,7 +66,7 @@ We provide a PowerShell script that automates the entire process:
 Run PowerShell as Administrator and execute:
 
 ```powershell
-Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n127.0.0.1 local-www.lendingloop.com`n127.0.0.1 local-api.lendingloop.com"
+Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n127.0.0.1 local-www.lendingloop.org`n127.0.0.1 local-api.lendingloop.org"
 ```
 
 Then flush DNS cache:
@@ -90,8 +90,8 @@ ipconfig /flushdns
 
 3. Add these lines at the end of the file:
    ```
-   127.0.0.1 local-www.lendingloop.com
-   127.0.0.1 local-api.lendingloop.com
+   127.0.0.1 local-www.lendingloop.org
+   127.0.0.1 local-api.lendingloop.org
    ```
 
 4. Save the file (Ctrl+S)
@@ -106,8 +106,8 @@ Run in terminal:
 
 ```bash
 # Add entries
-sudo sh -c 'echo "127.0.0.1 local-www.lendingloop.com" >> /etc/hosts'
-sudo sh -c 'echo "127.0.0.1 local-api.lendingloop.com" >> /etc/hosts'
+sudo sh -c 'echo "127.0.0.1 local-www.lendingloop.org" >> /etc/hosts'
+sudo sh -c 'echo "127.0.0.1 local-api.lendingloop.org" >> /etc/hosts'
 
 # Flush DNS cache
 # macOS:
@@ -131,14 +131,14 @@ After configuring the HOSTS file, verify the setup:
 
 **Windows:**
 ```powershell
-ping local-www.lendingloop.com
-ping local-api.lendingloop.com
+ping local-www.lendingloop.org
+ping local-api.lendingloop.org
 ```
 
 **macOS/Linux:**
 ```bash
-ping -c 1 local-www.lendingloop.com
-ping -c 1 local-api.lendingloop.com
+ping -c 1 local-www.lendingloop.org
+ping -c 1 local-api.lendingloop.org
 ```
 
 **Expected output:**
@@ -160,15 +160,15 @@ cat /etc/hosts
 
 Look for these lines:
 ```
-127.0.0.1 local-www.lendingloop.com
-127.0.0.1 local-api.lendingloop.com
+127.0.0.1 local-www.lendingloop.org
+127.0.0.1 local-api.lendingloop.org
 ```
 
 ## Troubleshooting
 
 ### Domain Not Resolving
 
-**Problem**: `ping local-www.lendingloop.com` fails or resolves to wrong IP
+**Problem**: `ping local-www.lendingloop.org` fails or resolves to wrong IP
 
 **Solutions**:
 1. Verify HOSTS file entries are correct (no typos)
@@ -235,7 +235,7 @@ If you need to remove the LendingLoop entries later:
 ```powershell
 # Run PowerShell as Administrator
 $hostsPath = "C:\Windows\System32\drivers\etc\hosts"
-$content = Get-Content $hostsPath | Where-Object { $_ -notmatch "local-www.lendingloop.com" -and $_ -notmatch "local-api.lendingloop.com" }
+$content = Get-Content $hostsPath | Where-Object { $_ -notmatch "local-www.lendingloop.org" -and $_ -notmatch "local-api.lendingloop.org" }
 Set-Content -Path $hostsPath -Value $content
 ipconfig /flushdns
 ```

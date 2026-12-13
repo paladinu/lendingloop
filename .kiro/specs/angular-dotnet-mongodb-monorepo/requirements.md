@@ -7,8 +7,8 @@ This document specifies the technical requirements for the monorepo structure, d
 ## Glossary
 
 - **Monorepo**: A single Git repository containing multiple related projects (UI and API)
-- **Angular UI**: The Angular frontend application running on local-www.lendingloop.com
-- **API**: The C# .NET 8 Web API backend running on local-api.lendingloop.com
+- **Angular UI**: The Angular frontend application running on local-www.lendingloop.org
+- **API**: The C# .NET 8 Web API backend running on local-api.lendingloop.org
 - **CORS (Cross-Origin Resource Sharing)**: A security mechanism that allows the Angular UI to make requests to the API running on a different host
 - **SharedItem**: A data model representing an item that users can share within the LendingLoop platform
 
@@ -28,26 +28,26 @@ This document specifies the technical requirements for the monorepo structure, d
 
 ### Requirement 2
 
-**User Story:** As a developer, I want the Angular UI configured to run on local-www.lendingloop.com, so that I can develop the frontend with a production-like environment.
+**User Story:** As a developer, I want the Angular UI configured to run on local-www.lendingloop.org, so that I can develop the frontend with a production-like environment.
 
 #### Acceptance Criteria
 
-1. THE Angular UI SHALL be configured to run on local-www.lendingloop.com using the ng serve command.
+1. THE Angular UI SHALL be configured to run on local-www.lendingloop.org using the ng serve command.
 2. THE Angular UI SHALL use a self-signed certificate to run on HTTPS.
 3. THE Angular UI SHALL use the latest stable version of Angular framework.
-4. THE Angular UI SHALL make direct HTTP requests to https://local-api.lendingloop.com without using a proxy configuration.
+4. THE Angular UI SHALL make direct HTTP requests to https://local-api.lendingloop.org without using a proxy configuration.
 5. WHEN a developer runs "ng serve" from the ui directory, THE Angular UI SHALL start the development server successfully.
 
 ### Requirement 3
 
-**User Story:** As a developer, I want the .NET API configured to run on local-api.lendingloop.com with CORS enabled, so that the Angular UI can communicate with the backend.
+**User Story:** As a developer, I want the .NET API configured to run on local-api.lendingloop.org with CORS enabled, so that the Angular UI can communicate with the backend.
 
 #### Acceptance Criteria
 
 1. THE API SHALL be built using C# .NET 8 Web API framework.
-2. THE API SHALL be configured to run on host local-api.lendingloop.com using the dotnet run command.
-3. THE API SHALL enable CORS to allow requests from https://local-www.lendingloop.com.
-4. WHEN a developer runs "dotnet run" from the api directory, THE API SHALL start the web server on local-api.lendingloop.com.
+2. THE API SHALL be configured to run on host local-api.lendingloop.org using the dotnet run command.
+3. THE API SHALL enable CORS to allow requests from https://local-www.lendingloop.org.
+4. WHEN a developer runs "dotnet run" from the api directory, THE API SHALL start the web server on local-api.lendingloop.org.
 5. THE API SHALL use a self-signed certificate to run on HTTPS.
 
 ### Requirement 4
@@ -106,8 +106,8 @@ This document specifies the technical requirements for the monorepo structure, d
 2. THE README.md SHALL provide instructions to start the API using "dotnet run" from the ./api directory.
 3. THE README.md SHALL provide instructions to start the UI using "ng serve" from the ./ui directory.
 4. THE README.md SHALL document the technology stack including Angular, .NET 8, and MongoDB.
-5. THE README.md SHALL specify that the UI runs on https://local-www.lendingloop.com and the API runs on https://local-api.lendingloop.com.
-6. THE README.md SHALL specify that the two hostnames local-www.lendingloop.com and local-api.lendingloop.com need to be configured via HOSTS file or other name resolution and provide a sample powershell script to add them.
+5. THE README.md SHALL specify that the UI runs on https://local-www.lendingloop.org and the API runs on https://local-api.lendingloop.org.
+6. THE README.md SHALL specify that the two hostnames local-www.lendingloop.org and local-api.lendingloop.org need to be configured via HOSTS file or other name resolution and provide a sample powershell script to add them.
 
 ### Requirement 9
 

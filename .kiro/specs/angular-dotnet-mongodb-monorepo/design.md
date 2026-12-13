@@ -12,14 +12,14 @@ The architecture follows a clean separation of concerns with the UI handling pre
 
 ```mermaid
 graph LR
-    A[Browser] -->|https://local-www.lendingloop.com| B[Angular UI]
-    B -->|/api/* proxy| C[.NET API :local-api.lendingloop.com]
+    A[Browser] -->|https://local-www.lendingloop.org| B[Angular UI]
+    B -->|/api/* proxy| C[.NET API :local-api.lendingloop.org]
     C -->|MongoDB Driver| D[MongoDB :27017]
 ```
 
 **Design Decision: Custom Local Domains with HTTPS**
 
-The application uses custom local domain names (local-www.lendingloop.com and local-api.lendingloop.com) instead of localhost to:
+The application uses custom local domain names (local-www.lendingloop.org and local-api.lendingloop.org) instead of localhost to:
 - Simulate a production-like environment during development
 - Avoid CORS complications with cookie handling and authentication
 - Enable HTTPS with self-signed certificates for testing secure features
@@ -65,11 +65,11 @@ This requires developers to configure their HOSTS file to map these domains to 1
 
 ### Frontend Components
 
-#### Angular UI (https://local-www.lendingloop.com)
+#### Angular UI (https://local-www.lendingloop.org)
 
 **HTTPS Configuration**
 - The Angular development server is configured to use HTTPS with a self-signed certificate
-- Runs on custom domain local-www.lendingloop.com (requires HOSTS file configuration)
+- Runs on custom domain local-www.lendingloop.org (requires HOSTS file configuration)
 - Self-signed certificate allows testing of secure features during development
 - Browser will show security warnings that developers must accept
 
@@ -89,28 +89,28 @@ This requires developers to configure their HOSTS file to map these domains to 1
 
 **ItemsService**
 - Responsibility: HTTP client service for API communication
-- Configuration: Uses full API URL (https://local-api.lendingloop.com) for all requests
+- Configuration: Uses full API URL (https://local-api.lendingloop.org) for all requests
 - Key Methods:
-  - `getItems(): Observable<SharedItem[]>`: GET request to https://local-api.lendingloop.com/api/items
-  - `createItem(item: Partial<SharedItem>): Observable<SharedItem>`: POST request to https://local-api.lendingloop.com/api/items
-  - `uploadItemImage(itemId: string, imageFile: File): Observable<SharedItem>`: POST request to https://local-api.lendingloop.com/api/items/{id}/image with multipart form data
+  - `getItems(): Observable<SharedItem[]>`: GET request to https://local-api.lendingloop.org/api/items
+  - `createItem(item: Partial<SharedItem>): Observable<SharedItem>`: POST request to https://local-api.lendingloop.org/api/items
+  - `uploadItemImage(itemId: string, imageFile: File): Observable<SharedItem>`: POST request to https://local-api.lendingloop.org/api/items/{id}/image with multipart form data
 
 **Design Decision: Direct API Requests Without Proxy**
 
-The Angular UI makes direct HTTP requests to the full API domain (https://local-api.lendingloop.com) instead of using a proxy configuration. This approach:
+The Angular UI makes direct HTTP requests to the full API domain (https://local-api.lendingloop.org) instead of using a proxy configuration. This approach:
 - Provides a more production-like environment where frontend and backend are on separate domains
 - Simplifies the development setup by eliminating proxy configuration
-- Requires proper CORS configuration on the API to allow cross-origin requests from https://local-www.lendingloop.com
+- Requires proper CORS configuration on the API to allow cross-origin requests from https://local-www.lendingloop.org
 - Tests the actual CORS behavior that will be used in production
 - Allows the API to be accessed independently for testing and debugging
 
 ### Backend Components
 
-#### .NET API (https://local-api.lendingloop.com)
+#### .NET API (https://local-api.lendingloop.org)
 
 **HTTPS Configuration**
 - The API is configured to use HTTPS with a self-signed certificate
-- Runs on custom domain local-api.lendingloop.com (requires HOSTS file configuration)
+- Runs on custom domain local-api.lendingloop.org (requires HOSTS file configuration)
 - Kestrel web server is configured to listen on HTTPS with the self-signed certificate
 - Certificate configuration is specified in appsettings.Development.json or launchSettings.json
 
@@ -132,7 +132,7 @@ The Angular UI makes direct HTTP requests to the full API domain (https://local-
 
 **Program.cs Configuration**
 - MongoDB client registration
-- CORS policy configuration (allow https://local-www.lendingloop.com)
+- CORS policy configuration (allow https://local-www.lendingloop.org)
 - HTTPS configuration with Kestrel for custom domain
 - Service registration
 - Controller mapping
@@ -196,8 +196,8 @@ The application requires custom domain names to be mapped to localhost in the sy
 
 Required entries:
 ```
-127.0.0.1 local-www.lendingloop.com
-127.0.0.1 local-api.lendingloop.com
+127.0.0.1 local-www.lendingloop.org
+127.0.0.1 local-api.lendingloop.org
 ```
 
 **PowerShell Script for HOSTS Configuration**
@@ -210,8 +210,8 @@ A PowerShell script should be provided in the repository root to automate HOSTS 
 
 $hostsPath = "C:\Windows\System32\drivers\etc\hosts"
 $entries = @(
-    "127.0.0.1 local-www.lendingloop.com",
-    "127.0.0.1 local-api.lendingloop.com"
+    "127.0.0.1 local-www.lendingloop.org",
+    "127.0.0.1 local-api.lendingloop.org"
 )
 
 foreach ($entry in $entries) {
@@ -247,7 +247,7 @@ openssl pkcs12 -export -out cert.pfx -inkey key.pem -in cert.pem
 **Option 2: Using PowerShell (Windows)**
 ```powershell
 # Generate self-signed certificate
-$cert = New-SelfSignedCertificate -DnsName "local-www.lendingloop.com", "local-api.lendingloop.com" -CertStoreLocation "cert:\LocalMachine\My"
+$cert = New-SelfSignedCertificate -DnsName "local-www.lendingloop.org", "local-api.lendingloop.org" -CertStoreLocation "cert:\LocalMachine\My"
 
 # Export for use
 $pwd = ConvertTo-SecureString -String "YourPassword" -Force -AsPlainText
@@ -268,7 +268,7 @@ Providing multiple certificate generation options (OpenSSL and PowerShell) ensur
     "ssl": true,
     "sslCert": "path/to/cert.pem",
     "sslKey": "path/to/key.pem",
-    "host": "local-www.lendingloop.com"
+    "host": "local-www.lendingloop.org"
   }
 }
 ```
@@ -279,7 +279,7 @@ Self-signed certificates for local development can be generated using OpenSSL or
 
 **Design Decision: No Proxy Configuration**
 
-Unlike typical Angular development setups that use a proxy to forward API requests, this application makes direct requests to the API domain (https://local-api.lendingloop.com). This design choice:
+Unlike typical Angular development setups that use a proxy to forward API requests, this application makes direct requests to the API domain (https://local-api.lendingloop.org). This design choice:
 - Mirrors production architecture where frontend and backend are on separate domains
 - Requires explicit CORS configuration on the backend
 - Allows independent testing of frontend and backend
@@ -310,7 +310,7 @@ Unlike typical Angular development setups that use a proxy to forward API reques
   "Kestrel": {
     "Endpoints": {
       "Https": {
-        "Url": "https://local-api.lendingloop.com:443",
+        "Url": "https://local-api.lendingloop.org:443",
         "Certificate": {
           "Path": "path/to/cert.pfx",
           "Password": "certificate-password"
@@ -332,7 +332,7 @@ The Kestrel web server is configured to use HTTPS with a self-signed certificate
 
 **CORS Policy**
 - Policy Name: "AllowAngularDev"
-- Allowed Origin: https://local-www.lendingloop.com
+- Allowed Origin: https://local-www.lendingloop.org
 - Allowed Methods: GET, POST, PUT, DELETE, OPTIONS
 - Allowed Headers: Content-Type, Accept
 - Allow Credentials: true (for cookie-based authentication in future features)
@@ -391,7 +391,7 @@ The CORS policy is configured to allow credentials (cookies, authorization heade
 
 **API Testing**
 1. Start the API with `dotnet run` from the api directory
-2. Verify API responds on https://local-api.lendingloop.com
+2. Verify API responds on https://local-api.lendingloop.org
 3. Accept browser security warning for self-signed certificate
 4. Test GET /api/items endpoint (should return empty array initially)
 5. Test POST /api/items endpoint with sample data
@@ -399,7 +399,7 @@ The CORS policy is configured to allow credentials (cookies, authorization heade
 
 **UI Testing**
 1. Start the UI with `ng serve` from the ui directory
-2. Navigate to https://local-www.lendingloop.com
+2. Navigate to https://local-www.lendingloop.org
 3. Accept browser security warning for self-signed certificate
 4. Verify empty list displays initially
 5. Add a new item using the form
@@ -408,8 +408,8 @@ The CORS policy is configured to allow credentials (cookies, authorization heade
 
 **Integration Testing**
 1. Start both API and UI
-2. Verify Angular UI makes direct requests to https://local-api.lendingloop.com
-3. Verify CORS headers allow cross-origin requests from https://local-www.lendingloop.com
+2. Verify Angular UI makes direct requests to https://local-api.lendingloop.org
+3. Verify CORS headers allow cross-origin requests from https://local-www.lendingloop.org
 4. Test complete flow: add item → see in list → refresh → still visible
 5. Test image upload: add item with image → verify image displays → refresh → image still visible
 
@@ -417,8 +417,8 @@ The CORS policy is configured to allow credentials (cookies, authorization heade
 
 **Prerequisites Setup**
 1. Configure HOSTS file to map custom domains to 127.0.0.1:
-   - local-www.lendingloop.com → 127.0.0.1
-   - local-api.lendingloop.com → 127.0.0.1
+   - local-www.lendingloop.org → 127.0.0.1
+   - local-api.lendingloop.org → 127.0.0.1
    - Use provided PowerShell script for automated setup (see README)
 2. Generate self-signed certificates for HTTPS (instructions in README)
 3. Configure certificate paths in angular.json and appsettings.Development.json
@@ -427,7 +427,7 @@ The CORS policy is configured to allow credentials (cookies, authorization heade
 1. Start MongoDB service
 2. Start API in one terminal: `cd api && dotnet run`
 3. Start UI in another terminal: `cd ui && ng serve`
-4. Open browser to https://local-www.lendingloop.com
+4. Open browser to https://local-www.lendingloop.org
 5. Accept browser security warnings for self-signed certificates
 6. Make changes and verify hot-reload works for both UI and API
 
@@ -442,7 +442,7 @@ Using custom local domains requires HOSTS file configuration, which adds a one-t
 ## Security Considerations
 
 **Development Environment**
-- CORS is configured for specific origin (https://local-www.lendingloop.com) only
+- CORS is configured for specific origin (https://local-www.lendingloop.org) only
 - Self-signed certificates are used for HTTPS (browsers will show warnings)
 - Certificate files should not be committed to version control
 - No authentication/authorization in MVP

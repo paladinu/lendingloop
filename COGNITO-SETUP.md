@@ -7,7 +7,7 @@ The API and UI use Cognito when configured. With no Cognito values set, the old 
 ```
 aws cognito-idp create-user-pool --pool-name lendingloop --username-attributes email --auto-verified-attributes email --mfa-configuration OPTIONAL --account-recovery-setting "RecoveryMechanisms=[{Priority=1,Name=verified_email}]" --policies "PasswordPolicy={MinimumLength=8,RequireUppercase=true,RequireLowercase=true,RequireNumbers=true}"
 aws cognito-idp create-user-pool-domain --user-pool-id <POOL_ID> --domain <unique-prefix>
-aws cognito-idp create-user-pool-client --user-pool-id <POOL_ID> --client-name lendingloop-web --no-generate-secret --allowed-o-auth-flows code --allowed-o-auth-flows-user-pool-client --allowed-o-auth-scopes openid email profile --callback-urls https://local-www.lendingloop.com:4200/auth/callback https://www.lendingloop.com/auth/callback --logout-urls https://local-www.lendingloop.com:4200/auth/login https://www.lendingloop.com/auth/login --supported-identity-providers COGNITO Google Facebook --explicit-auth-flows ALLOW_REFRESH_TOKEN_AUTH
+aws cognito-idp create-user-pool-client --user-pool-id <POOL_ID> --client-name lendingloop-web --no-generate-secret --allowed-o-auth-flows code --allowed-o-auth-flows-user-pool-client --allowed-o-auth-scopes openid email profile --callback-urls https://local-www.lendingloop.org:4200/auth/callback https://www.lendingloop.org/auth/callback --logout-urls https://local-www.lendingloop.org:4200/auth/login https://www.lendingloop.org/auth/login --supported-identity-providers COGNITO Google Facebook --explicit-auth-flows ALLOW_REFRESH_TOKEN_AUTH
 ```
 
 ## 2. Add social providers
@@ -30,8 +30,8 @@ UI (`ui/src/environments/environment*.ts`):
 cognito: {
   domain: '<prefix>.auth.<region>.amazoncognito.com',
   clientId: '<CLIENT_ID>',
-  redirectUri: 'https://local-www.lendingloop.com:4200/auth/callback',
-  logoutUri: 'https://local-www.lendingloop.com:4200/auth/login',
+  redirectUri: 'https://local-www.lendingloop.org:4200/auth/callback',
+  logoutUri: 'https://local-www.lendingloop.org:4200/auth/login',
   providers: ['Google', 'Facebook']
 }
 ```

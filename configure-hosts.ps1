@@ -25,8 +25,8 @@ $hostsPath = "C:\Windows\System32\drivers\etc\hosts"
 
 # Domain entries to add
 $entries = @(
-    "127.0.0.1 local-www.lendingloop.com",
-    "127.0.0.1 local-api.lendingloop.com"
+    "127.0.0.1 local-www.lendingloop.org",
+    "127.0.0.1 local-api.lendingloop.org"
 )
 
 Write-Host "Configuring Windows HOSTS file for LendingLoop..." -ForegroundColor Cyan
@@ -88,5 +88,5 @@ Write-Host "1. Generate SSL certificates: .\generate-certs.ps1" -ForegroundColor
 Write-Host "2. Start MongoDB: Ensure MongoDB is running on localhost:27017" -ForegroundColor White
 Write-Host "3. Start the API: cd api && dotnet run" -ForegroundColor White
 Write-Host "4. Start the UI: cd ui && ng serve" -ForegroundColor White
-Write-Host "5. Open browser: https://local-www.lendingloop.com" -ForegroundColor White
+Write-Host "5. Open browser: https://local-www.lendingloop.org" -ForegroundColor White
 Write-Host ""

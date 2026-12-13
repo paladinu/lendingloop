@@ -24,7 +24,7 @@
       "dotnetRunMessages": true,
       "launchBrowser": true,
       "launchUrl": "swagger",
-      "applicationUrl": "https://local-api.lendingloop.com:443",
+      "applicationUrl": "https://local-api.lendingloop.org:443",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
       }

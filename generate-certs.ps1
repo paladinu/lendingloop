@@ -19,7 +19,7 @@ if (-not (Test-Path $certsDir)) {
 }
 
 # Certificate parameters
-$dnsNames = @("local-www.lendingloop.com", "local-api.lendingloop.com")
+$dnsNames = @("local-www.lendingloop.org", "local-api.lendingloop.org")
 $certPassword = "dev-password-2024"
 $certStore = if ($isAdmin) { "cert:\LocalMachine\My" } else { "cert:\CurrentUser\My" }
 

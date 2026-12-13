@@ -25,7 +25,8 @@ builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowAngularDev", policy =>
     {
-        policy.WithOrigins("https://local-www.lendingloop.com:4200", "http://localhost:4200", "http://localhost:4201")
+        policy.WithOrigins("https://local-www.lendingloop.org:4200", "http://localhost:4200", "http://localhost:4201",
+                           "https://www.lendingloop.org", "https://lendingloop.org")
               .AllowAnyMethod()
               .AllowAnyHeader()
               .AllowCredentials(); // Allow credentials for authentication

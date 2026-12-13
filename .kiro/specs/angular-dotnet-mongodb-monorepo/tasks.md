@@ -15,8 +15,8 @@ All initial monorepo setup tasks are complete. Currently working on configuratio
 
 
   - Create a certs directory in the project root
-  - Generate self-signed certificate for local-www.lendingloop.com
-  - Generate self-signed certificate for local-api.lendingloop.com
+  - Generate self-signed certificate for local-www.lendingloop.org
+  - Generate self-signed certificate for local-api.lendingloop.org
   - Add certs directory to .gitignore to prevent committing certificates
   - Document certificate generation commands in README
   - _Requirements: 3.2, 3.3_
@@ -27,8 +27,8 @@ All initial monorepo setup tasks are complete. Currently working on configuratio
 
 
 
-  - Add entry for 127.0.0.1 local-www.lendingloop.com
-  - Add entry for 127.0.0.1 local-api.lendingloop.com
+  - Add entry for 127.0.0.1 local-www.lendingloop.org
+  - Add entry for 127.0.0.1 local-api.lendingloop.org
   - Document hosts file location (C:\Windows\System32\drivers\etc\hosts)
   - Document that administrator privileges are required to edit hosts file
   - _Requirements: 2.2, 3.2_
@@ -39,9 +39,9 @@ All initial monorepo setup tasks are complete. Currently working on configuratio
 
 
 
-  - Update api/Properties/launchSettings.json to use https://local-api.lendingloop.com
+  - Update api/Properties/launchSettings.json to use https://local-api.lendingloop.org
   - Configure Kestrel in Program.cs to use the SSL certificate
-  - Update CORS policy in Program.cs to allow https://local-www.lendingloop.com
+  - Update CORS policy in Program.cs to allow https://local-www.lendingloop.org
   - Update appsettings.Development.json with new base URL for email links
   - _Requirements: 3.2, 3.3, 3.4_
 
@@ -52,7 +52,7 @@ All initial monorepo setup tasks are complete. Currently working on configuratio
 
 
   - Update angular.json serve configuration to use SSL certificate
-  - Configure serve options for host: local-www.lendingloop.com
+  - Configure serve options for host: local-www.lendingloop.org
   - Configure serve options for ssl: true with cert and key paths
   - Add serve configuration for custom domain in angular.json
   - _Requirements: 2.2, 2.3_
@@ -64,7 +64,7 @@ All initial monorepo setup tasks are complete. Currently working on configuratio
 
 
   - Create ui/src/environments/environment.ts with production API URL configuration
-  - Create ui/src/environments/environment.development.ts with API URL (https://local-api.lendingloop.com)
+  - Create ui/src/environments/environment.development.ts with API URL (https://local-api.lendingloop.org)
   - Add environment configuration to angular.json for build replacements
   - _Requirements: 2.2, 3.2_
 
@@ -102,7 +102,7 @@ All initial monorepo setup tasks are complete. Currently working on configuratio
   - Add prerequisites section for SSL certificate generation (OpenSSL or PowerShell)
   - Document step-by-step SSL certificate generation process
   - Document hosts file configuration with administrator instructions
-  - Update development setup to use https://local-www.lendingloop.com and https://local-api.lendingloop.com
+  - Update development setup to use https://local-www.lendingloop.org and https://local-api.lendingloop.org
   - Add browser security exception instructions for self-signed certificates
   - Add CORS configuration explanation
   - Add troubleshooting section for certificate and DNS issues
@@ -117,7 +117,7 @@ All initial monorepo setup tasks are complete. Currently working on configuratio
   - Update .kiro/steering/project-structure.md to reflect custom domain configuration
   - Remove proxy-related instructions
   - Add guidance on using environment files for API URLs
-  - Document the custom domain URLs (https://local-www.lendingloop.com and https://local-api.lendingloop.com)
+  - Document the custom domain URLs (https://local-www.lendingloop.org and https://local-api.lendingloop.org)
   - Add notes about SSL certificate requirements
   - _Requirements: 8.1_
 

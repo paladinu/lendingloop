@@ -30,7 +30,7 @@ public class ItemsService : IItemsService
         if (!string.IsNullOrEmpty(item.ImageUrl) && item.ImageUrl.StartsWith("/"))
         {
             // Convert relative URL to absolute URL
-            var baseUrl = _configuration["FileStorage:BaseUrl"] ?? "https://local-api.lendingloop.com";
+            var baseUrl = _configuration["FileStorage:BaseUrl"] ?? "https://local-api.lendingloop.org";
             item.ImageUrl = $"{baseUrl}{item.ImageUrl}";
         }
     }

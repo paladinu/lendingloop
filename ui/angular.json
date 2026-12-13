@@ -82,7 +82,7 @@
             "ssl": true,
             "sslCert": "../certs/lendingloop-dev.pem",
             "sslKey": "../certs/lendingloop-dev-key.pem",
-            "host": "local-www.lendingloop.com"
+            "host": "local-www.lendingloop.org"
           },
           "configurations": {
             "production": {

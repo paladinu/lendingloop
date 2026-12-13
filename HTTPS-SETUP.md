@@ -24,19 +24,19 @@ This script automatically adds the required entries and verifies the configurati
 **Windows - Manual:**
 ```powershell
 # Run PowerShell as Administrator
-Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n127.0.0.1 local-www.lendingloop.com`n127.0.0.1 local-api.lendingloop.com"
+Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n127.0.0.1 local-www.lendingloop.org`n127.0.0.1 local-api.lendingloop.org"
 ```
 
 **macOS/Linux:**
 ```bash
-sudo sh -c 'echo "127.0.0.1 local-www.lendingloop.com" >> /etc/hosts'
-sudo sh -c 'echo "127.0.0.1 local-api.lendingloop.com" >> /etc/hosts'
+sudo sh -c 'echo "127.0.0.1 local-www.lendingloop.org" >> /etc/hosts'
+sudo sh -c 'echo "127.0.0.1 local-api.lendingloop.org" >> /etc/hosts'
 ```
 
 **Required Entries:**
 ```
-127.0.0.1 local-www.lendingloop.com
-127.0.0.1 local-api.lendingloop.com
+127.0.0.1 local-www.lendingloop.org
+127.0.0.1 local-api.lendingloop.org
 ```
 
 ### 2. Generate SSL Certificates (One-Time)
@@ -79,15 +79,15 @@ sudo update-ca-certificates
 
 ## Development URLs
 
-- **Frontend:** https://local-www.lendingloop.com
-- **Backend:** https://local-api.lendingloop.com
+- **Frontend:** https://local-www.lendingloop.org
+- **Backend:** https://local-api.lendingloop.org
 
 ## Browser Security Warnings
 
 If you didn't trust the certificate, your browser will show a security warning. This is normal for self-signed certificates.
 
 **To proceed:**
-- Chrome/Edge: Click "Advanced" → "Proceed to local-www.lendingloop.com"
+- Chrome/Edge: Click "Advanced" → "Proceed to local-www.lendingloop.org"
 - Firefox: Click "Advanced" → "Accept the Risk and Continue"
 - Safari: Click "Show Details" → "visit this website"
 
@@ -96,7 +96,7 @@ If you didn't trust the certificate, your browser will show a security warning. 
 **Domain doesn't resolve:**
 ```bash
 # Test DNS resolution
-ping local-www.lendingloop.com
+ping local-www.lendingloop.org
 
 # Should return: Reply from 127.0.0.1
 ```

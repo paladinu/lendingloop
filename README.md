@@ -11,8 +11,8 @@ This is a monorepo containing an Angular frontend and a .NET 8 Web API backend f
 - **Backend**: C# .NET 8 Web API
 - **Database**: MongoDB
 - **Development URLs**:
-  - UI: https://local-www.lendingloop.com
-  - API: https://local-api.lendingloop.com
+  - UI: https://local-www.lendingloop.org
+  - API: https://local-api.lendingloop.org
   - MongoDB: localhost:27017
 
 ## Prerequisites
@@ -45,8 +45,8 @@ Before running this application, ensure you have the following installed:
 ### 1. Configure Custom Domains (One-Time Setup)
 
 The application uses custom local domains for a production-like development environment:
-- **UI**: https://local-www.lendingloop.com
-- **API**: https://local-api.lendingloop.com
+- **UI**: https://local-www.lendingloop.org
+- **API**: https://local-api.lendingloop.org
 
 #### Configure HOSTS File
 
@@ -72,7 +72,7 @@ This script will:
 
 If you prefer to edit manually, run PowerShell as Administrator:
 ```powershell
-Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n127.0.0.1 local-www.lendingloop.com`n127.0.0.1 local-api.lendingloop.com"
+Add-Content -Path "C:\Windows\System32\drivers\etc\hosts" -Value "`n127.0.0.1 local-www.lendingloop.org`n127.0.0.1 local-api.lendingloop.org"
 ```
 
 Or edit the file directly:
@@ -80,8 +80,8 @@ Or edit the file directly:
 2. Open file: `C:\Windows\System32\drivers\etc\hosts`
 3. Add these lines at the end:
    ```
-   127.0.0.1 local-www.lendingloop.com
-   127.0.0.1 local-api.lendingloop.com
+   127.0.0.1 local-www.lendingloop.org
+   127.0.0.1 local-api.lendingloop.org
    ```
 4. Save the file
 
@@ -89,8 +89,8 @@ Or edit the file directly:
 
 Run in terminal:
 ```bash
-sudo sh -c 'echo "127.0.0.1 local-www.lendingloop.com" >> /etc/hosts'
-sudo sh -c 'echo "127.0.0.1 local-api.lendingloop.com" >> /etc/hosts'
+sudo sh -c 'echo "127.0.0.1 local-www.lendingloop.org" >> /etc/hosts'
+sudo sh -c 'echo "127.0.0.1 local-api.lendingloop.org" >> /etc/hosts'
 ```
 
 Or edit manually:
@@ -127,7 +127,7 @@ If you have OpenSSL installed, you can generate certificates manually:
 mkdir certs
 
 # Generate certificate and private key
-openssl req -x509 -newkey rsa:4096 -keyout certs/lendingloop-dev-key.pem -out certs/lendingloop-dev.pem -days 1825 -nodes -subj "/CN=local-www.lendingloop.com/CN=local-api.lendingloop.com"
+openssl req -x509 -newkey rsa:4096 -keyout certs/lendingloop-dev-key.pem -out certs/lendingloop-dev.pem -days 1825 -nodes -subj "/CN=local-www.lendingloop.org/CN=local-api.lendingloop.org"
 
 # Generate PFX for .NET (when prompted, use password: dev-password-2024)
 openssl pkcs12 -export -out certs/lendingloop-dev.pfx -inkey certs/lendingloop-dev-key.pem -in certs/lendingloop-dev.pem
@@ -183,7 +183,7 @@ cd api
 dotnet run
 ```
 
-The API will start on https://local-api.lendingloop.com
+The API will start on https://local-api.lendingloop.org
 
 ### 5. Start the UI
 
@@ -194,13 +194,13 @@ cd ui
 ng serve
 ```
 
-The UI will start on https://local-www.lendingloop.com
+The UI will start on https://local-www.lendingloop.org
 
 ### 6. Access the Application
 
-Open your browser and navigate to https://local-www.lendingloop.com
+Open your browser and navigate to https://local-www.lendingloop.org
 
-**Note**: If you didn't trust the certificate, your browser will show a security warning. Click "Advanced" and "Proceed to local-www.lendingloop.com" (or similar option depending on your browser).
+**Note**: If you didn't trust the certificate, your browser will show a security warning. Click "Advanced" and "Proceed to local-www.lendingloop.org" (or similar option depending on your browser).
 
 ## Project Structure
 
@@ -228,7 +228,7 @@ Open your browser and navigate to https://local-www.lendingloop.com
 ## Troubleshooting
 
 **Custom Domain Not Resolving**
-- Verify HOSTS file entries: `ping local-www.lendingloop.com` should resolve to 127.0.0.1
+- Verify HOSTS file entries: `ping local-www.lendingloop.org` should resolve to 127.0.0.1
 - On Windows, ensure you edited the HOSTS file as Administrator
 - Try flushing DNS cache:
   - Windows: `ipconfig /flushdns`
@@ -258,11 +258,11 @@ Open your browser and navigate to https://local-www.lendingloop.com
 - Verify certificate paths in `angular.json` are correct
 
 **CORS Errors**
-- Ensure the API is running on https://local-api.lendingloop.com
-- Verify CORS policy in API's `Program.cs` allows https://local-www.lendingloop.com
+- Ensure the API is running on https://local-api.lendingloop.org
+- Verify CORS policy in API's `Program.cs` allows https://local-www.lendingloop.org
 - Check browser console for specific CORS error messages
 
 **Browser Shows "Connection Refused"**
 - Verify both custom domains are in your HOSTS file
 - Ensure the API and UI are actually running (check terminal output)
-- Try accessing the API directly: https://local-api.lendingloop.com/api/items
+- Try accessing the API directly: https://local-api.lendingloop.org/api/items
