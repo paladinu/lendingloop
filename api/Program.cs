@@ -119,6 +119,19 @@ if (!string.IsNullOrEmpty(mongoConnectionString) && !string.IsNullOrEmpty(mongoD
     // Register UserService
     builder.Services.AddScoped<IUserService, UserService>();
     
+    // Register image storage: S3 when S3:BucketName is set, otherwise local disk
+    if (!string.IsNullOrWhiteSpace(builder.Configuration["S3:BucketName"]))
+    {
+        var s3Region = builder.Configuration["S3:Region"] ?? "us-east-1";
+        builder.Services.AddSingleton<Amazon.S3.IAmazonS3>(_ =>
+            new Amazon.S3.AmazonS3Client(Amazon.RegionEndpoint.GetBySystemName(s3Region)));
+        builder.Services.AddSingleton<IImageStorageService, S3ImageStorageService>();
+    }
+    else
+    {
+        builder.Services.AddSingleton<IImageStorageService, LocalImageStorageService>();
+    }
+    
     // Register Password Service
     builder.Services.AddScoped<IPasswordService, PasswordService>();
     

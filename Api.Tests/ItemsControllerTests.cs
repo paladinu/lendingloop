@@ -29,7 +29,8 @@ public class ItemsControllerTests
         _controller = new ItemsController(
             _mockItemsService.Object,
             _mockEnvironment.Object,
-            _mockConfiguration.Object
+            _mockConfiguration.Object,
+            new Mock<IImageStorageService>().Object
         );
 
         // Set up authenticated user context
