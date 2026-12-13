@@ -16,8 +16,11 @@ public class ItemsController : ControllerBase
     private readonly IWebHostEnvironment _environment;
     private readonly IConfiguration _configuration;
 
-    public ItemsController(IItemsService itemsService, IWebHostEnvironment environment, IConfiguration configuration)
+    private readonly IImageStorageService _imageStorage;
+
+    public ItemsController(IItemsService itemsService, IWebHostEnvironment environment, IConfiguration configuration, IImageStorageService imageStorage)
     {
+        _imageStorage = imageStorage;
         _itemsService = itemsService;
         _environment = environment;
         _configuration = configuration;
@@ -134,32 +137,21 @@ public class ItemsController : ControllerBase
                 return BadRequest($"File size exceeds maximum allowed size of {maxFileSizeBytes / 1024 / 1024}MB.");
             }
 
-            // Create upload directory if it doesn't exist
-            var uploadPath = _configuration["FileStorage:UploadPath"] ?? "uploads/images";
-            var fullUploadPath = Path.Combine(_environment.ContentRootPath, uploadPath);
-            Directory.CreateDirectory(fullUploadPath);
-
-            // Generate unique filename
-            var uniqueFileName = $"{Guid.NewGuid()}{fileExtension}";
-            var filePath = Path.Combine(fullUploadPath, uniqueFileName);
-
-            // Save file
-            using (var stream = new FileStream(filePath, FileMode.Create))
+            // Save to configured storage (S3 or local disk)
+            var contentType = string.IsNullOrWhiteSpace(file.ContentType) ? "application/octet-stream" : file.ContentType;
+            string imageUrl;
+            await using (var stream = file.OpenReadStream())
             {
-                await file.CopyToAsync(stream);
+                imageUrl = await _imageStorage.SaveAsync(stream, fileExtension, contentType);
             }
 
-            // Update item with image URL (store as relative path) - only allow users to update their own items
-            var imageUrl = $"/{uploadPath}/{uniqueFileName}";
+            // Update item with image URL - only allow users to update their own items
             var updatedItem = await _itemsService.UpdateItemImageAsync(id, imageUrl, userId);
 
             if (updatedItem == null)
             {
                 // Clean up uploaded file if item not found or user doesn't own it
-                if (System.IO.File.Exists(filePath))
-                {
-                    System.IO.File.Delete(filePath);
-                }
+                await _imageStorage.DeleteAsync(imageUrl);
                 return NotFound($"Item with id {id} not found or you don't have permission to update it.");
             }
 
