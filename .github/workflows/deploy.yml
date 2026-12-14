@@ -43,7 +43,7 @@ jobs:
         run: npx jest --ci --silent
       - name: UI build
         working-directory: ui
-        run: npx ng build
+        run: npx ng build --configuration production
       - uses: actions/upload-artifact@v4
         with:
           name: ui

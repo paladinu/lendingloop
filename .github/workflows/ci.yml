@@ -27,4 +27,4 @@ jobs:
           cache-dependency-path: ui/package-lock.json
       - run: npm ci
       - run: npx jest --ci --silent
-      - run: npx ng build
+      - run: npx ng build --configuration production
