@@ -60,6 +60,18 @@ jobs:
         with:
           name: api
           path: api
+      - name: Inject production secrets into appsettings.json
+        env:
+          MONGODB_CONNECTION_STRING: ${{ secrets.MONGODB_CONNECTION_STRING }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:MONGODB_CONNECTION_STRING)) {
+            Write-Error "MONGODB_CONNECTION_STRING secret is not set"
+            exit 1
+          }
+          $path = Join-Path $env:GITHUB_WORKSPACE "api\appsettings.json"
+          $json = Get-Content $path -Raw | ConvertFrom-Json
+          $json.MongoDB.ConnectionString = $env:MONGODB_CONNECTION_STRING
+          $json | ConvertTo-Json -Depth 20 | Set-Content $path -Encoding utf8
       - name: Install Web Deploy
         run: choco install webdeploy -y --no-progress
       - name: Deploy API with Web Deploy
