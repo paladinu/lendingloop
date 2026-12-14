@@ -177,8 +177,16 @@ if (!string.IsNullOrEmpty(mongoConnectionString) && !string.IsNullOrEmpty(mongoD
     if (!string.IsNullOrWhiteSpace(builder.Configuration["S3:BucketName"]))
     {
         var s3Region = builder.Configuration["S3:Region"] ?? "us-east-1";
+        var s3AccessKeyId = builder.Configuration["S3:AccessKeyId"];
+        var s3SecretAccessKey = builder.Configuration["S3:SecretAccessKey"];
         builder.Services.AddSingleton<Amazon.S3.IAmazonS3>(_ =>
-            new Amazon.S3.AmazonS3Client(Amazon.RegionEndpoint.GetBySystemName(s3Region)));
+        {
+            var region = Amazon.RegionEndpoint.GetBySystemName(s3Region);
+            // Explicit keys (production, injected at deploy time); otherwise the default AWS credential chain.
+            return !string.IsNullOrWhiteSpace(s3AccessKeyId) && !string.IsNullOrWhiteSpace(s3SecretAccessKey)
+                ? new Amazon.S3.AmazonS3Client(new Amazon.Runtime.BasicAWSCredentials(s3AccessKeyId, s3SecretAccessKey), region)
+                : new Amazon.S3.AmazonS3Client(region);
+        });
         builder.Services.AddSingleton<IImageStorageService, S3ImageStorageService>();
     }
     else
