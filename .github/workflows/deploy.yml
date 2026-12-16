@@ -65,8 +65,9 @@ jobs:
           MONGODB_CONNECTION_STRING: ${{ secrets.MONGODB_CONNECTION_STRING }}
           S3_ACCESS_KEY_ID: ${{ secrets.S3_ACCESS_KEY_ID }}
           S3_SECRET_ACCESS_KEY: ${{ secrets.S3_SECRET_ACCESS_KEY }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
         run: |
-          foreach ($name in 'MONGODB_CONNECTION_STRING', 'S3_ACCESS_KEY_ID', 'S3_SECRET_ACCESS_KEY') {
+          foreach ($name in 'MONGODB_CONNECTION_STRING', 'S3_ACCESS_KEY_ID', 'S3_SECRET_ACCESS_KEY', 'SMTP_PASSWORD') {
             if ([string]::IsNullOrWhiteSpace((Get-Item "env:$name").Value)) {
               Write-Error "$name secret is not set"
               exit 1
@@ -77,6 +78,7 @@ jobs:
           $json.MongoDB.ConnectionString = $env:MONGODB_CONNECTION_STRING
           $json.S3 | Add-Member -NotePropertyName AccessKeyId -NotePropertyValue $env:S3_ACCESS_KEY_ID -Force
           $json.S3 | Add-Member -NotePropertyName SecretAccessKey -NotePropertyValue $env:S3_SECRET_ACCESS_KEY -Force
+          $json.Email.SmtpPassword = $env:SMTP_PASSWORD
           $json | ConvertTo-Json -Depth 20 | Set-Content $path -Encoding utf8
       - name: Install Web Deploy
         run: choco install webdeploy -y --no-progress
